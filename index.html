@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>口才训练营</title>
+<meta name="claude:search" content="一个为期8周的口才与技术汇报训练网站，按阶段安排每天的发声、吐字、逻辑结构、语速和实战练习，并有阶段验收清单和基线对比。内置录音回听标记、腹式呼吸引导、口部操跟练、绕口令带读与跟读检测、节拍器朗读、语速测试、口头禅计数、即兴抽题、抗打岔模拟、金字塔大纲、汇报计时演练、AI领导追问和自测趋势图。朱红色标题区配白底卡片，类似演讲训练App或打卡计划表。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#121014);--ink:light-dark(#17141a,#f2eef0);--mut:light-dark(#5f5a64,#aaa3ae);--line:light-dark(#e7e2e5,#2d2931);--card:light-dark(#f5f2f3,#1c1920);--red:light-dark(#e3392b,#e4452f);--deep:light-dark(#b8261b,#8f1f16);--hl:#ffd23f;--ok:light-dark(#1d7a4c,#4cc38a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}body{background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.15;margin:0 0 .4em;font-weight:900}h2{font-size:clamp(26px,5vw,36px)}h3{font-size:19px;font-weight:700}
+p{margin:0 0 .8em}.mut{color:var(--mut)}.sm{font-size:14px}
+.band{padding:clamp(22px,4vw,48px) max(5vw,16px)}.wrap{max-width:1100px;margin:0 auto}
+.btn{font:inherit;font-size:16px;min-height:44px;padding:8px 16px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none}
+.btn.pri{background:var(--red);border-color:var(--red);color:#fff;font-weight:700}.btn.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--hl);outline-offset:2px}
+input,select,textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:9px 12px;min-height:44px;width:100%}textarea{min-height:90px;resize:vertical}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.card{background:var(--card);border-radius:16px;padding:18px}
+.big{font-size:clamp(40px,10vw,72px);font-weight:900;line-height:1;font-variant-numeric:tabular-nums}
+[hidden]{display:none!important}.mic-only,.tts-only,.ai-only{display:none!important}.mic .mic-only,.tts .tts-only,.ai .ai-only{display:inline-flex!important}.mic .nomic{display:none}
+.out{white-space:pre-wrap;background:var(--card);border-radius:12px;padding:14px;min-height:0}.out:empty{display:none}
+table{border-collapse:collapse;width:100%}td,th{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:14px;color:var(--mut);font-weight:500}
+.scroll{overflow-x:auto}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;color:var(--mut);font-size:13px}.stack td:empty{display:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<style>
+.top{background:var(--red);color:#fff;position:sticky;top:0;z-index:5}
+.top .bar{display:flex;align-items:center;gap:12px;padding:10px max(5vw,16px) 0}
+.top b{font-weight:900;font-size:19px}.sync{font-size:13px;opacity:.85;margin-left:auto}
+nav{display:flex;gap:4px;overflow-x:auto;padding:8px max(5vw,16px) 10px;scrollbar-width:none}
+nav a{flex:none;color:#fff;text-decoration:none;padding:7px 12px;border-radius:999px;font-size:15px;min-height:36px;display:flex;align-items:center}
+nav a.on{background:#fff;color:var(--red);font-weight:700}
+</style>
+<header class="top">
+ <div class="bar"><b>口才训练营</b><span class="sync" id="sync">本机保存</span></div>
+ <nav id="nav">
+  <a href="#today">今日</a><a href="#review">录音回听</a><a href="#breath">气息</a><a href="#mouth">口部操</a><a href="#twister">绕口令</a><a href="#metro">节拍朗读</a><a href="#speed">语速测试</a><a href="#filler">口头禅</a><a href="#impromptu">即兴表达</a><a href="#interrupt">抗打岔</a><a href="#outline">金字塔大纲</a><a href="#rehearse">汇报演练</a><a href="#log">自测与进度</a><a href="#emergency">应急卡</a>
+ </nav>
+</header>
+
+<!-- ============ 今日 ============ -->
+<style>
+.hero{background:var(--red);color:#fff;padding-top:8px}
+.hero .wrap{display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));align-items:center}
+.hero h1{font-size:clamp(34px,7vw,52px);margin:.1em 0 .25em}.hero p{opacity:.92}
+.wave{display:flex;align-items:center;gap:4px;height:80px;margin-top:14px}.wave i{flex:1;background:#fff;border-radius:3px;opacity:.85;max-width:8px}
+.ring{position:relative;width:170px;height:170px;margin:0 auto}.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring div{position:absolute;inset:0;display:grid;place-content:center;text-align:center}.ring strong{font-size:44px;font-weight:900;line-height:1}
+.hstats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;text-align:center;margin-top:12px}.hstats b{display:block;font-size:26px;font-weight:900}.hstats span{font-size:13px;opacity:.9}
+.task{display:grid;grid-template-columns:auto auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 4px;border-bottom:1px solid var(--line)}
+.task input{width:24px;height:24px;min-height:0;accent-color:var(--red)}
+.slot{font-size:13px;font-weight:700;border-radius:6px;padding:2px 8px;background:var(--card)}
+.task.done .tl{text-decoration:line-through;color:var(--mut)}
+.phases{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.phases div{border-radius:10px;padding:10px;background:var(--card);font-size:14px}.phases div.cur{background:var(--ink);color:var(--bg)}.phases b{display:block;font-size:17px}
+</style>
+<section class="view" id="v-today">
+ <div class="hero band">
+  <div class="wrap">
+   <div>
+    <div id="hWeek" class="sm">第1周 · 第1天</div>
+    <h1 id="hTitle">阶段一：练嘴</h1>
+    <p id="hFocus">本周重点</p>
+    <div class="wave" id="wave" aria-hidden="true"></div>
+   </div>
+   <div>
+    <div class="ring"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="none" stroke="rgba(255,255,255,.25)" stroke-width="9"/><circle id="ringC" cx="50" cy="50" r="44" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-dasharray="276.5" stroke-dashoffset="276.5"/></svg><div><strong id="ringP">0%</strong><span class="sm">今日完成</span></div></div>
+    <div class="hstats"><div><b id="sStreak">0</b><span>连续打卡天</span></div><div><b id="sSpd">—</b><span>最近语速 字/分</span></div><div><b id="sFil">—</b><span>口头禅 次/分</span></div></div>
+   </div>
+  </div>
+ </div>
+ <div class="band"><div class="wrap">
+  <div class="row" style="justify-content:space-between"><h2 style="margin:0">今日任务</h2><span class="mut sm" id="tMin"></span></div>
+  <div id="tasks"></div>
+  <div class="card" style="margin-top:20px"><h3>本阶段验收</h3><p id="acc" class="sm mut"></p><div id="accList"></div><p class="sm" id="accData" style="margin:8px 0 0"></p></div>
+  <div class="card" style="margin-top:14px"><h3>基线与现在</h3><div id="base"></div></div>
+  <h3 style="margin-top:28px">8周路线</h3>
+  <div class="phases" id="phases"></div>
+  <div class="card" style="margin-top:20px">
+   <h3>训练开始日期</h3>
+   <div class="row"><input type="date" id="startDate" style="max-width:220px"><span class="mut sm" id="startNote"></span></div>
+   <p class="mut sm" style="margin:10px 0 0">先做一次基线测试：不准备，录一段3分钟的工作介绍，在“语速测试”和“自测与进度”里记下数字。第8周用同一话题再录一次做对比。</p>
+  </div>
+ </div></div>
+</section>
+
+<!-- ============ 录音回听 ============ -->
+<style>
+.rvp{width:100%;max-height:46vh;background:#000;border-radius:14px;display:block}
+.mk{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,104px),1fr));gap:8px}.mk button{min-height:60px;font-size:17px;font-weight:700;border-radius:12px}
+.mk .bad{border-color:var(--red);color:var(--red)}.mk .good{border-color:var(--ok);color:var(--ok)}
+.mrow{display:grid;grid-template-columns:auto auto minmax(0,1fr) auto;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)}
+</style>
+<section class="view band" id="v-review" hidden><div class="wrap">
+ <h2>录音回听</h2>
+ <p class="mut">计划的核心是“每天录音、回听、只改一个点”。先用手机自带的录音机或相机录下来，再在这里打开文件，边听边点标记。文件只在你的设备上播放，不会上传。</p>
+ <label class="btn pri" style="width:max-content"><input type="file" id="rvFile" accept="audio/*,video/*" style="display:none">选择录音或录像</label>
+ <p class="sm mut" id="rvName" style="margin:8px 0"></p>
+ <video id="rvMedia" class="rvp" controls playsinline hidden></video>
+ <div id="rvCtl" hidden>
+  <div class="row" style="margin:12px 0"><button class="btn" data-sk="-5">后退5秒</button><button class="btn" data-sk="5">前进5秒</button><div class="chips" id="rvRate"><button class="btn" data-r=".75">0.75×</button><button class="btn on" data-r="1">1×</button><button class="btn" data-r="1.25">1.25×</button></div><button class="btn" id="rvAB">设A点</button></div>
+  <p class="sm mut">听到问题就点一下，会记下当时的时间点，点时间可以跳回去重听。</p>
+  <div class="mk" id="rvMk"></div>
+  <div id="rvList" class="sm" style="margin-top:12px"></div>
+  <div class="grid" style="margin-top:14px"><div class="card"><div class="mut sm">问题标记</div><div class="big" id="rvBad">0</div></div><div class="card"><div class="mut sm">每分钟问题数</div><div class="big" id="rvRateN">0</div></div></div>
+  <label class="sm mut" for="rvNote" style="display:block;margin-top:12px">明天只改一个点</label><input id="rvNote" placeholder="例如：“服务器”的“服”吐字含糊">
+  <div class="row" style="margin-top:10px"><button class="btn pri" id="rvSave">保存这次回听</button><span class="sm" id="rvMsg"></span></div>
+ </div>
+ <div class="card" style="margin-top:20px"><h3>怎么听最有效</h3><ul class="sm" style="margin:0;padding-left:20px"><li>第一遍1×正常听，只标“含糊”和“口头禅”。</li><li>第二遍0.75×慢放，专听吐字；再听一遍看结构：第一句是不是结论，有没有跑题。</li><li>录像版再关掉声音看一遍：眼神、站姿、手势。</li><li>每次只挑一个最严重的问题写进“明天只改一个点”。</li></ul></div>
+</div></section>
+
+<!-- ============ 气息 ============ -->
+<style>
+.orb{width:min(70vw,260px);aspect-ratio:1;margin:10px auto 18px;border-radius:50%;background:var(--red);display:grid;place-content:center;text-align:center;color:#fff;transform:scale(.6);transition:transform 4s ease-in-out}
+.orb b{font-size:30px;font-weight:900}.orb span{font-size:44px;font-weight:900;font-variant-numeric:tabular-nums}
+</style>
+<section class="view band" id="v-breath" hidden><div class="wrap">
+ <h2>腹式呼吸</h2>
+ <p class="mut">鼻吸4秒、屏2秒，然后嘴发“嘶——”匀速呼出，气尽时点“气尽了”。手放小腹：吸气鼓起、呼气内收，肩膀不动。</p>
+ <div class="orb" id="orb"><b id="orbT">准备</b><span id="orbN">0</span></div>
+ <div class="row" style="justify-content:center"><button class="btn pri" id="brGo">开始一轮</button><button class="btn" id="brEnd" disabled>气尽了</button></div>
+ <div class="grid" style="margin-top:22px">
+  <div class="card"><div class="mut sm">今日最长呼气</div><div class="big" id="brToday">0<small style="font-size:20px">秒</small></div></div>
+  <div class="card"><div class="mut sm">历史最长</div><div class="big" id="brBest">0<small style="font-size:20px">秒</small></div></div>
+  <div class="card"><div class="mut sm">本周目标</div><div class="big" id="brGoal">15<small style="font-size:20px">秒</small></div><div class="mut sm">从15秒逐步拉到30秒</div></div>
+ </div>
+ <p class="mut sm" style="margin-top:14px">今日已完成 <b id="brRounds">0</b> 轮，建议每天5分钟（约6–8轮）。</p>
+</div></section>
+
+<!-- ============ 口部操 ============ -->
+<style>
+.moves{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.moves li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:12px 14px;border-radius:12px;background:var(--card)}
+.moves li.cur{background:var(--ink);color:var(--bg)}.moves li.fin{opacity:.55}
+.moves .pb{grid-column:1/-1;height:6px;border-radius:3px;background:var(--line);overflow:hidden}.moves .pb i{display:block;height:100%;width:0;background:var(--red)}
+</style>
+<section class="view band" id="v-mouth" hidden><div class="wrap">
+ <h2>口部操跟练</h2>
+ <p class="mut">吐字不清九成是唇舌没力气、嘴张不开。每天跟练一遍约4分钟，每个动作自动计时并切到下一个。</p>
+ <div class="row" style="margin-bottom:14px"><button class="btn pri" id="mGo">开始跟练</button><button class="btn" id="mStop">停止</button><label class="row tts-only sm"><input type="checkbox" id="mSay" style="width:22px;min-height:0"> 语音播报动作</label></div>
+ <ol class="moves" id="moves"></ol>
+</div></section>
+
+<!-- ============ 绕口令 ============ -->
+<style>
+.rd{font-size:clamp(24px,5.5vw,34px);line-height:1.7;letter-spacing:.04em;background:var(--card);border-radius:16px;padding:20px;margin:12px 0}
+.rd span.done{color:var(--ink)}.rd.playing span{color:var(--mut)}.rd.playing span.done{color:var(--ink)}
+.rd span.cur{background:var(--hl);color:#17141a!important;border-radius:4px}
+.rd span.miss{color:var(--red);text-decoration:underline wavy}
+.chips{display:flex;gap:6px;flex-wrap:wrap}.chips .btn{min-height:40px;padding:6px 12px;font-size:15px}
+</style>
+<section class="view band" id="v-twister" hidden><div class="wrap">
+ <h2>绕口令</h2>
+ <p class="mut">规则：慢速逐字念清3遍 → 正常速度3遍 → 快速1遍。快了就含糊，就退回慢速。</p>
+ <div class="chips" id="twGroups"></div>
+ <div class="rd" id="twText"></div>
+ <div class="row">
+  <span class="sm mut">带读速度</span>
+  <div class="chips" id="twSpeed"><button class="btn on" data-r="90">慢</button><button class="btn" data-r="160">常</button><button class="btn" data-r="240">快</button></div>
+ </div>
+ <div class="row" style="margin-top:12px">
+  <button class="btn pri" id="twPlay">高亮带读</button>
+  <button class="btn tts-only" id="twHear">听示范</button>
+  <button class="btn mic-only" id="twMic">跟读检测</button>
+  <button class="btn" id="twRep">念完一遍 +1</button>
+ </div>
+ <p class="sm" style="margin-top:12px">今日已念 <b id="twCount">0</b> 遍 <span id="twAcc"></span></p>
+ <div class="nomic card" style="margin-top:14px"><h3>手机跟读检测</h3><p class="sm mut">点下面的输入框，按输入法上的话筒键，把绕口令念一遍，再点“检测”。识别不出来的字会标红，多半就是含糊的字。</p><textarea id="twType" placeholder="用输入法语音键念出来"></textarea><button class="btn pri" id="twCheck" style="margin-top:8px">检测</button></div>
+</div></section>
+
+<!-- ============ 节拍朗读 ============ -->
+<section class="view band" id="v-metro" hidden><div class="wrap">
+ <h2>节拍器朗读</h2>
+ <p class="mut">一拍一字跟读，逗号停一拍，句号、分号停两拍，练出“快中有停”。字必须清楚，含糊就退回上一档。第1–2周用来做“咬筷子朗读”和“夸张慢读”（建议120–160拍），第5–6周从220拍起每3天加10拍，第6周末到260拍。</p>
+ <div class="row"><select id="mtPick" style="max-width:320px"></select></div>
+ <textarea id="mtCustom" placeholder="粘贴你自己的技术文档、汇报稿……" style="margin-top:10px;display:none"></textarea>
+ <div class="rd" id="mtText" style="font-size:clamp(19px,4.2vw,24px)"></div>
+ <div class="row"><span class="sm">速度</span><input type="range" id="mtBpm" min="100" max="320" step="10" value="220" style="max-width:260px;min-height:0;padding:0"><b id="mtBpmV">220</b><span class="sm mut">拍/分 · 建议 <span id="mtSug">220</span></span></div>
+ <div class="row" style="margin-top:12px"><button class="btn pri" id="mtGo">开始</button><button class="btn" id="mtStop">停止</button><label class="row sm"><input type="checkbox" id="mtClick" checked style="width:22px;min-height:0"> 节拍声</label></div>
+ <p class="sm" id="mtRes" style="margin-top:10px"></p>
+ <p class="mut sm">练习文字为示例，可在下拉框选“自定义”换成你的材料。</p>
+</div></section>
+
+<!-- ============ 语速测试 ============ -->
+<style>.gauge{position:relative;height:14px;border-radius:7px;background:var(--line);margin:22px 0 8px}.gauge .tg{position:absolute;top:0;bottom:0;background:light-dark(#caecc8,#1f4a33);border-radius:7px}.gauge .pt{position:absolute;top:-7px;width:4px;height:28px;background:var(--red);border-radius:2px;transform:translateX(-2px)}</style>
+<section class="view band" id="v-speed" hidden><div class="wrap">
+ <h2>语速测试</h2>
+ <p class="mut">正式汇报的目标是每分钟220–260字。大会场稍慢一点（约220字），重点句和数字要放慢并停顿。</p>
+ <div class="chips" id="spMode"><button class="btn on" data-m="read">朗读测速</button><button class="btn" data-m="free">自由说测速</button></div>
+ <div id="spRead" style="margin-top:14px">
+  <select id="spPick" style="max-width:320px"></select>
+  <div class="rd" id="spText" style="font-size:19px;line-height:1.8"></div>
+  <div class="row"><button class="btn pri" id="spGo">开始计时</button><button class="btn" id="spEnd">读完了</button><span class="big" id="spClock" style="font-size:34px">0.0</span><span class="mut">秒</span></div>
+ </div>
+ <div id="spFree" hidden style="margin-top:14px">
+  <div class="nomic"><p class="sm">点“开始计时”，然后点输入框、按输入法的话筒键随便讲1–3分钟（如“介绍你负责的系统”），讲完点“结束”。</p><textarea id="sfType" placeholder="输入法语音转出的文字会出现在这里"></textarea><div class="row" style="margin-top:8px"><button class="btn pri" id="stGo2">开始计时</button><button class="btn" id="stEnd2">结束</button><span class="big" id="stClock2" style="font-size:34px">0</span><span class="mut">秒</span></div><p class="sm mut">部分输入法会自动删掉“嗯、啊”，所以口头禅数可能偏少；“那个、然后”一般能保留。</p></div>
+  <div class="mic-only" style="flex-direction:column;gap:10px;align-items:stretch">
+   <p class="sm">随便讲一个话题（如“介绍你负责的系统”），讲1–3分钟后停止。</p>
+   <div class="row"><button class="btn pri" id="sfGo">开始说</button><button class="btn" id="sfEnd">停止</button><span class="big" id="sfClock" style="font-size:34px">0</span><span class="mut">秒</span></div>
+   <div class="out" id="sfTxt"></div>
+  </div>
+ </div>
+ <div class="card" style="margin-top:18px"><div class="mut sm">本次语速</div><div class="big" id="spRes">—</div><div class="gauge"><div class="tg" style="left:55%;width:10%"></div><div class="pt" id="spPt" style="left:0;display:none"></div></div><div class="row sm mut" style="justify-content:space-between"><span>0</span><span>220–260 目标</span><span>400</span></div><p class="sm" id="spTip" style="margin:8px 0 0"></p></div>
+</div></section>
+
+<!-- ============ 口头禅 ============ -->
+<style>.fbtns{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,120px),1fr));gap:10px}.fbtns button{min-height:76px;font-size:22px;font-weight:700;border-radius:14px}.fbtns small{display:block;font-size:14px;font-weight:400;color:var(--mut)}</style>
+<section class="view band" id="v-filler" hidden><div class="wrap">
+ <h2>口头禅计数</h2>
+ <p class="mut">用停顿替代“嗯、啊、那个、然后”。想不出下一句时闭嘴停一秒，听众会觉得你在思考。目标：每分钟不超过2次。</p>
+ <div class="card"><div class="mut sm">话题</div><h3 id="flTopic" style="margin:4px 0 10px"></h3><div class="row"><button class="btn" id="flNew">换一题</button><select id="flDur" style="max-width:140px"><option value="60">1分钟</option><option value="120" selected>2分钟</option><option value="180">3分钟</option></select><button class="btn pri" id="flGo">开始</button><button class="btn" id="flEnd">结束</button><span class="big" id="flClock" style="font-size:34px">2:00</span></div></div>
+ <p class="sm mut" style="margin:12px 0 8px"><span class="nomic">请家人帮你听，或自己回听录音时，每听到一次就点一下。</span><span class="mic-only">已开启自动识别；也可以手动补点。</span></p>
+ <div class="fbtns" id="flBtns"></div>
+ <div class="grid" style="margin-top:16px"><div class="card"><div class="mut sm">合计</div><div class="big" id="flTotal">0</div></div><div class="card"><div class="mut sm">每分钟</div><div class="big" id="flRate">0</div></div></div>
+ <div class="out" id="flTxt" style="margin-top:12px"></div>
+ <div class="nomic" style="margin-top:12px"><textarea id="flType" placeholder="也可以开始后点这里，用输入法语音键边讲边转文字；结束时自动统计“那个、然后、就是”等"></textarea></div>
+</div></section>
+
+<!-- ============ 即兴表达 ============ -->
+<style>.steps{display:grid;gap:6px;margin:12px 0}.steps div{padding:10px 14px;border-radius:10px;background:var(--card)}.steps div.cur{background:var(--red);color:#fff;font-weight:700}</style>
+<section class="view band" id="v-impromptu" hidden><div class="wrap">
+ <h2>即兴表达</h2>
+ <p class="mut">抽题 → 准备倒计时 → 开讲。讲的时候按下面的步骤推进，第一句一定是结论。</p>
+ <div class="card">
+  <div class="mut sm">题目</div><h3 id="imTopic" style="margin:4px 0 12px"></h3>
+  <div class="row"><button class="btn" id="imNew">抽一题</button><input id="imOwn" placeholder="或输入自己的题目" style="max-width:300px"></div>
+ </div>
+ <div class="row" style="margin-top:14px">
+  <div class="chips" id="imFw"></div>
+ </div>
+ <div class="row" style="margin-top:10px"><label class="sm">准备</label><select id="imPrep" style="max-width:110px"><option value="5">5秒</option><option value="30">30秒</option></select><label class="sm">发言</label><select id="imDur" style="max-width:110px"><option value="60">1分钟</option><option value="90">90秒</option><option value="120">2分钟</option><option value="180">3分钟</option></select></div>
+ <div class="steps" id="imSteps"></div>
+ <div class="row"><button class="btn pri" id="imGo">开始</button><button class="btn" id="imEnd">结束</button><span class="big" id="imClock" style="font-size:40px">0</span><span class="mut" id="imPhase">秒</span></div>
+ <div class="out" id="imTxt" style="margin-top:12px"></div>
+ <div class="ai-only" style="flex-direction:column;align-items:stretch;gap:10px;margin-top:14px">
+  <textarea id="imNotes" placeholder="手机上：开讲后点这里，用输入法的话筒键边讲边转成文字，结束后让AI点评"></textarea>
+  <div class="row"><button class="btn pri" id="imAi">AI点评这次发言</button></div>
+  <div class="out" id="imAiOut"></div>
+ </div>
+ <p class="mut sm" style="margin-top:14px">复述训练：看完一篇5–10分钟的技术文章，题目输入“复述：文章标题”，选“三点法”、90秒。</p>
+</div></section>
+
+<!-- ============ 抗打岔 ============ -->
+<style>.pop{position:fixed;inset:auto 12px 12px 12px;z-index:9;max-width:620px;margin:0 auto;background:var(--ink);color:var(--bg);border-radius:18px;padding:20px;box-shadow:0 10px 40px rgba(0,0,0,.35)}.pop[hidden]{display:none}.pop h3{font-size:22px}.pop ol{margin:8px 0 14px;padding-left:20px;font-size:15px}</style>
+<section class="view band" id="v-interrupt" hidden><div class="wrap">
+ <h2>抗打岔演练</h2>
+ <p class="mut">讲3分钟，中途会随机弹出2–3次“打断”。目标不是答得多好，而是每次都能回到主线。</p>
+ <div class="card">
+  <label class="sm mut" for="itTopic">话题</label><input id="itTopic">
+  <label class="sm mut" for="itMain" style="display:block;margin-top:10px">主线卡片：我今天要让他们记住的是___</label><input id="itMain" placeholder="例如：知识库能把查资料时间缩短到1分钟内">
+  <div class="row" style="margin-top:12px"><select id="itN" style="max-width:140px"><option value="2">打断2次</option><option value="3" selected>打断3次</option></select><button class="btn pri" id="itGo">开始</button><button class="btn" id="itEnd">结束</button><span class="big" id="itClock" style="font-size:34px">3:00</span></div>
+ </div>
+ <div class="card" style="margin-top:14px"><h3>路标语言</h3><p class="sm" style="margin:0">“刚才讲了第一点……下面看第二点” · “回到我们的主题……” · “总结一下前面……”</p></div>
+ <div class="out" id="itRes" style="margin-top:14px"></div>
+</div></section>
+<div class="pop" id="itPop" hidden>
+ <div class="sm" style="opacity:.7">有人打断你</div>
+ <h3 id="itQ"></h3>
+ <ol><li>接住：“这个问题很好。”</li><li>判断：一句话能答就直接答；答不了就说“这个我在第三部分会讲到”或“会后单独跟您对一下”。</li><li>回归：“好，我们继续刚才的……”</li></ol>
+ <div class="sm" style="opacity:.8;margin-bottom:10px">主线：<span id="itMainShow"></span></div>
+ <button class="btn pri" id="itBack">已回到主线</button>
+</div>
+
+<!-- ============ 金字塔大纲 ============ -->
+<style>
+.pyr{display:grid;gap:10px;margin:16px 0}.pyr .tp{background:var(--red);color:#fff;border-radius:12px;padding:14px;text-align:center;font-weight:700;font-size:18px;max-width:560px;margin:0 auto;width:100%}
+.pyr .lv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.pyr .pt{background:var(--ink);color:var(--bg);border-radius:10px;padding:10px;font-weight:700;font-size:15px;min-height:48px}.pyr .ev{background:var(--card);border-radius:10px;padding:10px;font-size:14px;min-height:40px}
+.of{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
+</style>
+<section class="view band" id="v-outline" hidden><div class="wrap">
+ <h2>金字塔大纲</h2>
+ <p class="mut">顶部一句结论，下面3个支撑点，每个支撑点下1–2个事实或数据。三点之间不重叠、合起来完整。</p>
+ <div class="of">
+  <div><label class="sm mut" for="olTitle">主题</label><input id="olTitle"></div>
+  <div><label class="sm mut" for="olC">一句话结论</label><input id="olC"></div>
+ </div>
+ <div class="of" id="olPts" style="margin-top:10px"></div>
+ <div class="pyr" id="olPyr"></div>
+ <div class="card"><h3>自查</h3><div id="olChk" class="sm"></div></div>
+ <div class="row" style="margin-top:14px"><button class="btn pri" id="olSave">保存</button><button class="btn" id="olNew">新建</button><button class="btn" id="olCopy">复制文本</button><button class="btn ai-only" id="olAi">AI检查</button></div>
+ <div class="out" id="olAiOut" style="margin-top:12px"></div>
+ <h3 style="margin-top:22px">已保存的大纲</h3><div id="olList" class="sm"></div>
+</div></section>
+
+<!-- ============ 汇报演练 ============ -->
+<style>
+.secs{display:grid;gap:10px}.sec{background:var(--card);border-radius:14px;padding:14px}.sec .hd{display:flex;justify-content:space-between;gap:8px;font-weight:700}
+.stage{position:fixed;inset:0;z-index:10;background:var(--ink);color:var(--bg);display:flex;flex-direction:column;padding:max(16px,env(safe-area-inset-top)) max(5vw,16px) 16px;overflow:auto}.stage[hidden]{display:none}
+.sbar{display:flex;gap:4px;margin:10px 0 18px}.sbar i{height:8px;border-radius:4px;background:rgba(127,127,127,.35)}.sbar i.on{background:var(--red)}.sbar i.dn{background:var(--ok)}
+.stage .clk{font-size:clamp(56px,16vw,120px);font-weight:900;line-height:1;font-variant-numeric:tabular-nums}.stage .over{color:#ff7a6b}
+.cue{white-space:pre-wrap;font-size:clamp(20px,4.5vw,28px);margin:16px 0;flex:1}
+</style>
+<section class="view band" id="v-rehearse" hidden><div class="wrap">
+ <h2>技术汇报演练</h2>
+ <p class="mut">五段式结构，按时间比例分配。每段只写结论和关键词，不写逐字稿；只背开场三句和结尾一句。</p>
+ <div class="of"><div><label class="sm mut" for="rhTitle">汇报题目</label><input id="rhTitle" placeholder="例如：企业RAG知识库建设方案"></div><div><label class="sm mut" for="rhTot">总时长</label><select id="rhTot"><option value="10">10分钟</option><option value="15" selected>15分钟</option><option value="20">20分钟</option></select></div></div>
+ <div class="secs" id="rhSecs" style="margin-top:14px"></div>
+ <div class="row" style="margin-top:14px"><button class="btn pri" id="rhGo">进入演练模式</button><button class="btn" id="rhCopy">复制大纲</button></div>
+ <div class="out" id="rhRes" style="margin-top:12px"></div>
+
+ <div class="ai-only card" style="flex-direction:column;align-items:stretch;gap:10px;margin-top:28px;width:100%">
+  <h3 style="margin:0">AI领导追问</h3>
+  <p class="sm mut" style="margin:0">AI扮演听你汇报的领导，根据上面的大纲连续追问3个问题，每次点评你的回答，最后给出总评。回答时用“复述问题 → 一句话结论 → 理由或数据”。</p>
+  <div id="cbLog" class="sm"></div>
+  <textarea id="cbAns" placeholder="在这里回答（手机可用输入法的话筒键说出来）" hidden></textarea>
+  <div class="row"><button class="btn pri" id="cbGo">开始追问</button><button class="btn mic-only" id="cbMic" disabled>语音回答</button><button class="btn" id="cbSend" hidden>提交回答</button></div>
+ </div>
+ <h3 style="margin-top:30px">问答准备</h3>
+ <p class="mut sm">预判听众可能问的10个问题，每个用PREP准备30秒答案：复述问题 → 一句话回答 → 一个理由或数据 → “这样解答是否清楚？”。不知道就说“我确认一下，会后答复您”。</p>
+ <div class="row"><input id="qaNew" placeholder="添加一个可能被问到的问题" style="flex:1 1 240px"><button class="btn" id="qaAdd">添加</button><button class="btn ai-only" id="qaAi">AI预判提问</button></div>
+ <div id="qaList" style="margin-top:10px"></div>
+ <div class="row" style="margin-top:10px"><button class="btn pri" id="qaDrill">随机抽问（30秒作答）</button></div>
+ <div class="card" id="qaBox" hidden style="margin-top:12px"><div class="mut sm">问题</div><h3 id="qaQ"></h3><div class="big" id="qaClock" style="font-size:44px">30</div><button class="btn" id="qaNext" style="margin-top:8px">下一题</button></div>
+</div></section>
+<div class="stage" id="stage" hidden>
+ <div class="row" style="justify-content:space-between"><span id="stName" style="font-weight:900;font-size:22px"></span><span class="sm" id="stTot"></span></div>
+ <div class="sbar" id="stBar"></div>
+ <div class="clk" id="stClk">0:00</div><div class="sm" id="stPlan"></div>
+ <div class="cue" id="stCue"></div>
+ <div class="row"><button class="btn" id="stPrev">上一段</button><button class="btn pri" id="stNext">下一段</button><button class="btn" id="stEnd">结束</button></div>
+</div>
+
+<!-- ============ 自测与进度 ============ -->
+<style>
+.dims{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}.dim{background:var(--card);border-radius:12px;padding:12px}
+.dim .sc{display:flex;gap:6px;margin-top:8px}.dim .sc button{flex:1;min-height:44px;border-radius:8px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-weight:700}.dim .sc button.on{background:var(--red);border-color:var(--red);color:#fff}
+#chart{width:100%;height:260px;display:block}
+</style>
+<section class="view band" id="v-log" hidden><div class="wrap">
+ <h2>自测与进度</h2>
+ <p class="mut">每周日晚上对照录像打分，只看趋势，不纠结单次分数。</p>
+ <div class="dims" id="dims"></div>
+ <div class="of" style="margin-top:12px"><div><label class="sm mut" for="lgSpd">语速（字/分）</label><input id="lgSpd" type="number" inputmode="numeric"></div><div><label class="sm mut" for="lgFil">口头禅（次/分）</label><input id="lgFil" type="number" inputmode="decimal" step="0.1"></div></div>
+ <label class="sm mut" for="lgNote" style="display:block;margin-top:10px">3个做得好的地方 + 1个下次要改的地方</label><textarea id="lgNote"></textarea>
+ <div class="row" style="margin-top:10px"><button class="btn pri" id="lgSave">保存自测</button><span class="sm" id="lgTot"></span></div>
+
+ <h3 style="margin-top:30px">趋势</h3>
+ <div class="chips" id="chM"><button class="btn on" data-k="spd">语速</button><button class="btn" data-k="fil">口头禅</button><button class="btn" data-k="score">自测总分</button></div>
+ <svg id="chart" role="img" aria-label="训练趋势图"></svg>
+ <p class="sm mut" id="chNote"></p>
+
+ <h3 style="margin-top:24px">每周追踪</h3>
+ <div class="scroll"><table class="stack"><thead><tr><th>周次</th><th>训练天数</th><th>语速</th><th>口头禅/分</th><th>自测总分</th></tr></thead><tbody id="wkT"></tbody></table></div>
+
+ <h3 style="margin-top:24px">训练记录</h3>
+ <div id="lgList" class="sm"></div>
+ <div class="row" style="margin-top:12px"><button class="btn" id="lgCopy">复制全部数据</button></div>
+</div></section>
+
+<!-- ============ 应急卡 ============ -->
+<section class="view band" id="v-emergency" hidden><div class="wrap">
+ <h2>临场应急卡</h2>
+ <div class="scroll"><table class="stack"><thead><tr><th>场景</th><th>应对</th></tr></thead><tbody id="emT"></tbody></table></div>
+ <h3 style="margin-top:26px">上场当天</h3>
+ <div class="steps"><div><b>提前1小时</b> · 口部操 + 绕口令5分钟，把嘴“热起来”</div><div><b>提前30分钟</b> · 只看一页纸大纲，不再改内容</div><div><b>提前5分钟</b> · 腹式呼吸3次，默念开场前三句</div></div>
+ <div class="row"><a class="btn" href="#mouth">去做口部操</a><a class="btn" href="#breath">去做呼吸</a></div>
+ <h3 style="margin-top:26px">大会场要点</h3>
+ <ul><li>提前到会场，站在讲台上对空场大声讲一遍开场，试话筒、翻页笔、投影。</li><li>音量比平时大一档，语速稍慢（约220字/分），吐字更夸张，音响会吃掉细节。</li><li>会场分左、中、右三块，每讲完一句换一块看；双脚与肩同宽，手势在腰和胸之间。</li><li>PPT每页标题就是一句结论，每页文字不超过30字。</li></ul>
+ <h3 style="margin-top:26px">八个常见陷阱</h3>
+ <ol id="traps"></ol>
+</div></section>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const pYmd=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)};
+const today=()=>ymd(new Date());
+const mmss=s=>{s=Math.max(0,Math.round(s));return Math.floor(s/60)+':'+pad(s%60)};
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const han=s=>(String(s).match(/[一-鿿]|[A-Za-z0-9]+/g)||[]).length;
+const root=document.documentElement;
+const use=n=>{try{return window.claude&&window.claude.use?Promise.resolve(window.claude.use(n)).catch(()=>null):Promise.resolve(null)}catch(e){return Promise.resolve(null)}};
+
+/* ---------- 内容 ---------- */
+const PH=[
+ {n:'练嘴',t:'发声与吐字',acc:'录1分钟绕口令和1分钟技术文档朗读，请家人或同事不看稿听写，正确率达到90%以上。'},
+ {n:'练脑',t:'结构化思维',acc:'请人随机出5个工作问题，每个30秒内说出“结论+3个理由”，至少4个做到第一句即结论、三点不重叠。'},
+ {n:'练节奏',t:'语速、即兴与抗打岔',acc:'朗读语速稳定在每分钟220–260字；3分钟即兴发言口头禅不超过6次；被打断3次后仍能回到原结构讲完。'},
+ {n:'实战',t:'技术汇报与大型会议',acc:'完成一次15分钟汇报录像并自测打分；在真实场合完成至少2次技术汇报，24小时内看录像复盘。'}];
+const WEEK=['每天录一次绕口令，回听找出最含糊的3个字，第二天重点练。','开始用自己的技术文档朗读，专攻“容器编排、负载均衡、向量检索”这类术语。','PREP、SCQA、三点法逐个练，每次检查第一句是不是结论。','每天睡前画一页纸金字塔；复述训练限时90秒。','节拍器从220拍起，每3天加10拍；每天数口头禅。','即兴升级为30秒准备+3分钟发言；本周做2次抗打岔演练。','做出一场15分钟成品汇报：大纲 → PPT → 三遍试讲 → 录像 → 修改 → 小范围试讲。','走上真实场合至少2次：例会、项目周会或客户沟通会，24小时内看录像复盘。'];
+const BASIC=[{id:'breath',s:'早',l:'腹式呼吸',m:5,h:'breath'},{id:'mouth',s:'早',l:'口部操',m:5,h:'mouth'},{id:'twister',s:'早',l:'绕口令：慢3遍、常3遍、快1遍',m:5,h:'twister'}];
+const TASKS=[
+ [...BASIC,{id:'chop',s:'午',l:'咬筷子朗读5分钟 + 夸张慢读',m:15,h:'metro'},{id:'news',s:'晚',l:'新闻跟读：听一句、停、模仿一句，再完整录一遍和原声对比',m:25,h:'review'},{id:'note',s:'晚',l:'回听录音，标出3个含糊的字',m:5,h:'review'}],
+ [...BASIC,{id:'fw',s:'午',l:'框架练习：抽3题，每题1分钟',m:15,h:'impromptu'},{id:'pyr',s:'晚',l:'一页纸金字塔：明天要说的一件事，对着图讲2分钟',m:15,h:'outline'},{id:'retell',s:'晚',l:'复述训练：看一篇技术文章，90秒复述',m:10,h:'impromptu'},{id:'note',s:'晚',l:'回听录音，记一条改进点',m:5,h:'review'}],
+ [...BASIC,{id:'metro',s:'午',l:'节拍器朗读',m:15,h:'metro'},{id:'filler',s:'晚',l:'2分钟即兴 + 数口头禅',m:10,h:'filler'},{id:'imp',s:'晚',l:'抽题即兴发言',m:10,h:'impromptu'},{id:'intr',s:'晚',l:'抗打岔演练（每周2次即可）',m:10,h:'interrupt'}],
+ [...BASIC,{id:'reh',s:'午',l:'汇报演练（全程计时）',m:20,h:'rehearse'},{id:'qa',s:'晚',l:'问答准备：随机抽问30秒作答',m:10,h:'rehearse'},{id:'self',s:'晚',l:'看录像，用自测表打分',m:10,h:'log'}]];
+TASKS[2].push({id:'rv',s:'晚',l:'回听今天的录音，标记问题',m:5,h:'review'});
+const ACC=[
+ ['绕口令录音1分钟，旁人不看稿听写正确率≥90%','技术文档朗读1分钟，旁人听写正确率≥90%','两周内早练至少坚持12天'],
+ ['随机5个工作问题，至少4个第一句就是结论','每题的3个理由互不重叠','能画出一页纸金字塔并对着讲2分钟'],
+ ['朗读语速稳定在220–260字/分','3分钟即兴发言口头禅不超过6次','被打断3次后仍能回到原结构讲完'],
+ ['完成15分钟汇报录像并自测打分','真实场合汇报第1次','真实场合汇报第2次','每次汇报后24小时内看录像复盘']];
+const TW=[
+ {g:'双唇 b/p/m',t:'八百标兵奔北坡，炮兵并排北边跑。炮兵怕把标兵碰，标兵怕碰炮兵炮。'},
+ {g:'舌尖 d/t/n/l',t:'打南边来了个喇嘛，手里提着五斤鳎目。打北边来了个哑巴，腰里别着个喇叭。'},
+ {g:'平翘舌',t:'四是四，十是十，十四是十四，四十是四十。谁能说准四十、十四、四十四，谁就来试一试。'},
+ {g:'鼻边音 n/l',t:'牛郎恋刘娘，刘娘念牛郎，牛郎年年恋刘娘，刘娘年年念牛郎。'},
+ {g:'前后鼻音',t:'扁担长，板凳宽，扁担没有板凳宽，板凳没有扁担长。扁担要绑在板凳上，板凳不让扁担绑在板凳上。'},
+ {g:'舌根 g/k/h',t:'哥挎瓜筐过宽沟，赶快过沟看怪狗。光看怪狗瓜筐扣，瓜滚筐空哥怪狗。'},
+ {g:'f/h 区分',t:'粉红墙上画凤凰，凤凰画在粉红墙。红凤凰，粉凤凰，红粉凤凰花凤凰。'},
+ {g:'j/q/x',t:'七巷一个漆匠，西巷一个锡匠。七巷漆匠用了西巷锡匠的锡，西巷锡匠拿了七巷漆匠的漆。'},
+ {g:'综合',t:'吃葡萄不吐葡萄皮，不吃葡萄倒吐葡萄皮。'},
+ {g:'技术术语',t:'容器编排靠集群，负载均衡分流量，向量检索找相似，知识库里答案准。虚拟化整合服务器，高可用保证不宕机。'}];
+const PASS=[
+ {n:'服务器虚拟化汇报',t:'各位领导，我汇报的结论是：通过服务器虚拟化整合，我们把原来分散的十二台物理服务器合并到了两台主机上，机房用电下降了约三成，新业务系统的上线时间从一周缩短到一天。具体分三点。第一，资源利用率。过去大部分服务器的处理器占用不到百分之十五，现在稳定在百分之六十左右。第二，运维效率。备份、快照和迁移都可以在管理平台上统一完成，不再需要逐台登录操作。第三，风险控制。我们为核心业务配置了高可用，单台主机出现故障时，虚拟机会自动迁移到另一台主机。下一步，建议在明年上半年完成剩余老旧设备的迁移。'},
+ {n:'RAG知识库方案',t:'今天我想用十分钟说明一件事：企业知识库可以让工程资料的查找时间从平均十分钟缩短到一分钟以内。它的原理并不复杂。我们先把规范、图纸说明和历史方案切成小段，转换成向量存进数据库；员工提问时，系统按意思而不是按关键词找到最相关的几段，再交给大模型组织成答案，并且附上原文出处。和直接用公开的大模型相比，它有三个好处：数据留在公司内部，答案有据可查，资料更新后马上生效。需要注意的风险是，原始资料如果质量不高，答案也会出错，所以上线前要先做一轮资料整理。'},
+ {n:'Docker部署说明',t:'这次系统部署我们选择了容器方式，主要原因有两个。第一是一致性。开发、测试和生产环境使用同一个镜像，避免了“在我电脑上能跑”的问题。第二是速度。过去部署一套应用需要半天，安装依赖、修改配置、反复调试；现在一条命令几分钟就能完成，回滚也只需要切换镜像版本。在运维方面，我们用编排文件统一管理数据库、缓存和应用三个服务，日志集中收集，资源占用一目了然。后续计划把监控告警接入，做到故障五分钟内发现。'}];
+const TOPICS=['为什么企业需要建设内部知识库','Docker和虚拟机该怎么选','如何向领导申请服务器扩容预算','介绍你负责的一个系统','上周遇到的一次故障及处理过程','为什么网络安全人人有责','AI能为建筑工程企业做什么','如何提高部门的运维效率','数据备份的三条底线','你最近学到的一项新技术','业务系统是否应该迁移上云','如何给非技术同事讲清楚RAG','项目延期了，你怎么向领导汇报','怎样做好机房巡检','为什么要做权限分级管理','开源软件在企业中的利与弊','如何评估一个IT供应商','你理想中的IT部门是什么样','如何推动同事使用新系统','远程办公的网络保障方案','公司网站该不该重做','一次成功的内部技术培训需要什么','如何控制IT预算','运维自动化应该从哪里开始','大模型本地部署值不值得','怎样写好一份技术方案','如何应对勒索病毒','你如何安排一天的工作','中小企业数字化的第一步是什么','给新入职的工程师三条建议'];
+const QS=['等一下，这个方案成本大概多少？','这个和我们现在用的系统有什么区别？','能不能说得再简单一点？','这个有没有安全风险？','上线需要多长时间？','有没有其他公司用过？','如果失败了怎么办？','这个数据是怎么来的？','你刚才说的那个词是什么意思？','这个需要几个人来维护？','能不能先跳到结论？','为什么不直接买现成的产品？','这跟我们部门有什么关系？','预算没那么多，能不能砍一半？','这个进度能不能提前？'];
+const FW={
+ 'PREP':{d:'表态、回答提问、即兴发言',s:[['观点','我的结论是……',1],['理由','原因是……',1.4],['例子','比如……',1.4],['重申','所以……',.8]]},
+ 'SCQA':{d:'汇报开场、提方案',s:[['背景','目前我们……',1],['冲突','但是最近……',1],['问题','所以要解决……',.8],['答案','我的方案是……',1.6]]},
+ '三点法':{d:'汇报主体、工作总结',s:[['总述','主要有三点……',.6],['第一','第一……',1.2],['第二','第二……',1.2],['第三','第三……',1.2],['总结','所以……',.6]]},
+ 'STAR':{d:'故障复盘、项目回顾',s:[['情境','当时……',.8],['任务','我们需要……',.8],['行动','我们做了……',1.6],['结果','最终……',1]]}};
+const MOVES=[{n:'张嘴',d:'像打哈欠一样张到最大，保持3秒，放松后重复',s:40},{n:'撮嘴·咧嘴',d:'双唇向前撮起，再向两侧咧开，交替20次',s:30},{n:'双唇打响',d:'双唇紧闭蓄气，用力弹开发 b、p，20次',s:30},{n:'舌顶左右腮',d:'舌尖用力顶左腮、右腮，各20次',s:40},{n:'转舌',d:'舌头在唇齿间顺时针10圈、逆时针10圈',s:40},{n:'弹舌',d:'舌尖抵上齿龈，连续发“得儿——”',s:30},{n:'绕口令热身',d:'慢速逐字念一遍“八百标兵奔北坡”',s:20}];
+const FILL=['嗯','啊','呃','那个','然后','就是'];
+const SECS=[{n:'开场结论',r:1,q:'我今天要你们记住什么？',e:'一句话结论 + 核心数字 + 本次讲哪几部分'},{n:'背景与问题',r:2,q:'为什么要做？现在痛在哪？',e:'现状数据、一个具体的痛点案例'},{n:'方案与架构',r:6,q:'怎么做的？为什么这么选？',e:'一张架构图、三个关键设计点、与备选方案对比'},{n:'效果与风险',r:4,q:'做得怎么样？有什么问题？',e:'前后对比数据、成本、已知风险及应对'},{n:'结尾与请求',r:2,q:'需要大家做什么？',e:'重申结论 + 下一步计划 + 需要的支持'}];
+const DIMS=[['吐字','不看字幕也能听清每个字，尾字不吞'],['语速','整体流畅，重点处有放慢和停顿'],['结构','第一句是结论，分点清晰，听众能复述主要观点'],['主线','不跑题，被打断后能回到主线'],['证据','每个观点都有数据或实例支撑'],['状态','眼神交流、站姿稳定，声音有力']];
+const EM=[['大脑空白、忘词','停一秒，看一眼PPT标题或大纲；说“我们回顾一下刚才的重点……”，重复上一个点的结论就能接上。'],['紧张、声音发抖','慢慢腹式呼吸一次，语速放慢一档，音量稍微调大。紧张时说慢比说快更稳。'],['听众开始看手机','抛一个问题或一个关键数字：“大家猜一下，部署之后响应时间变成了多少？”'],['时间不够','直接跳到结尾：“时间关系，我直接说结论和需要的支持……”结论和请求永远不能省。'],['被质疑或反对','先认可对方关心的点，再拿数据说话：“您担心的成本问题很关键，我们测算的结果是……”'],['说错了字或数据','立刻更正：“更正一下，是……”，不解释、不反复道歉，继续讲。']];
+const TRAPS=['写逐字稿然后背：一忘就全乱，听起来像念稿。只背开场三句和结尾一句，中间靠大纲。','PPT文字太多：听众会去读字而不听你讲。','从头开始讲历史：第一分钟就该出结论。','技术细节铺太满：领导要的是决策依据，不是配置文件。','只在脑子里过：脑子里过一遍和嘴上说一遍是两回事，一定要出声演练。','只录不听：录音的价值全在回听和记下改进点。','三天打鱼两天晒网：口部肌肉训练停一周就会退步，忙的时候至少保住早上15分钟。','只在家练、不上场：真实场合的一次汇报胜过在家练十次，主动争取发言机会。'];
+
+/* ---------- 状态与存储 ---------- */
+let st={start:null,days:{},best:{},outlines:[],report:{title:'',tot:15,secs:['','','','','']},qa:[],acc:{}};
+let logs=[];
+let db=null,base='',loaded=false,saving=false,again=false,saveT=0,editedDays=new Set(),startEdited=false;
+const syncMsg=t=>{$('#sync').textContent=t};
+try{const a=JSON.parse(localStorage.getItem('kc-state')||'null');if(a)st=Object.assign(st,a);logs=JSON.parse(localStorage.getItem('kc-logs')||'[]')||[]}catch(e){}
+function lsSet(){try{localStorage.setItem('kc-state',JSON.stringify(st));localStorage.setItem('kc-logs',JSON.stringify(logs.slice(-800)))}catch(e){}}
+function save(){lsSet();if(!loaded||!db)return;clearTimeout(saveT);saveT=setTimeout(push,700)}
+async function push(){if(saving){again=true;return}saving=true;try{await db.doc(base+'/main').set(JSON.parse(JSON.stringify(st)));syncMsg('已同步')}catch(e){syncMsg('同步失败，已存本机')}saving=false;if(again){again=false;push()}}
+function addLog(e){e.id='l'+Date.now()+Math.floor(Math.random()*1000);e.t=Date.now();e.date=today();logs.push(e);lsSet();if(db&&loaded)db.doc(base+'/lists/logs/'+e.id).set(e).catch(()=>syncMsg('同步失败，已存本机'));renderStats()}
+function delLog(id){logs=logs.filter(l=>l.id!==id);lsSet();if(db&&loaded)db.doc(base+'/lists/logs/'+id).delete().catch(()=>{});renderLog()}
+function dayRec(d=today()){return st.days[d]||(st.days[d]={done:{}})}
+function markDone(id,v=true){const r=dayRec();if(!!r.done[id]===v)return;r.done[id]=v;editedDays.add(today());save();renderToday()}
+
+Promise.all([use('user'),use('db')]).then(async([u,d])=>{
+ if(!u||!d){loaded=true;syncMsg('仅保存在本机');return}
+ let to=setTimeout(()=>{if(!loaded){loaded=true;db=null;syncMsg('云端无响应，仅存本机')}},10000);
+ try{
+  const id=await u.id();base='data/users/'+id;
+  const snap=await d.doc(base+'/main').get();
+  if(loaded){clearTimeout(to);return}
+  clearTimeout(to);db=d;
+  if(snap.exists){const r=JSON.parse(JSON.stringify(snap.data()));const loc=st;st=Object.assign({start:null,days:{},best:{},outlines:[],report:{title:'',tot:15,secs:['','','','','']},qa:[],acc:{}},r);
+   editedDays.forEach(k=>{st.days[k]=loc.days[k]});if(startEdited)st.start=loc.start;
+   for(const k in loc.best)st.best[k]=Math.max(st.best[k]||0,loc.best[k]);
+   if(!st.outlines.length&&loc.outlines.length)st.outlines=loc.outlines;if(!st.acc||!Object.keys(st.acc).length)st.acc=loc.acc||{};if(!st.qa.length&&loc.qa.length)st.qa=loc.qa;}
+  try{const qs=await d.collection(base+'/lists/logs').get();const remote=(qs.docs||[]).map(x=>x.data());const ids=new Set(remote.map(x=>x.id));const extra=logs.filter(l=>!ids.has(l.id));logs=remote.concat(extra).sort((a,b)=>a.t-b.t);extra.forEach(e=>d.doc(base+'/lists/logs/'+e.id).set(e).catch(()=>{}))}catch(e){}
+  loaded=true;syncMsg('已同步');
+  if(!snap.exists&&(Object.keys(st.days).length||st.outlines.length||st.start))save();else lsSet();
+  renderAll();
+ }catch(e){clearTimeout(to);loaded=true;db=null;syncMsg('仅保存在本机')}
+});
+
+/* 能力：语音转文字、朗读、AI */
+let dict=null,micH=null,micOn=false,tts=null,smp=null;
+use('dictation').then(d=>{if(!d)return;dict=d;root.classList.add('mic');
+ d.onPartial(({text})=>micH&&micH.p&&micH.p(text));d.onFinal(({text})=>micH&&micH.f&&micH.f(text));d.onState(({state})=>{micOn=state==='listening';micH&&micH.s&&micH.s(state)})});
+use('tts').then(t=>{if(t){tts=t;root.classList.add('tts')}});
+use('sample').then(s=>{if(s){smp=s;root.classList.add('ai')}});
+function micStart(h){if(!dict)return false;micH=h;dict.start().catch(e=>{micH=null;const c=e&&e.code;if(c==='not_granted'){root.classList.remove('mic');dict=null}});return true}
+function micStop(){return dict&&micOn?dict.stop().catch(()=>{}):Promise.resolve()}
+function say(text,rate){if(!tts)return Promise.resolve();return tts.speak(text,{rate:rate||1,language:'zh-CN'}).catch(()=>{})}
+async function ask(prompt,box){if(!smp)return;box.textContent='思考中……';try{const r=await smp(prompt,{onText:({text})=>{box.textContent=text}});box.textContent=r.text}catch(e){box.textContent=e&&e.code==='rate_limited'?'请求太频繁，稍后再试。':'AI暂时不可用。'}}
+
+/* 音频节拍 */
+let AC=null;
+function ensureAudio(){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();AC.resume&&AC.resume()}catch(e){}}
+function tick(hi){if(!AC)return;try{const o=AC.createOscillator(),g=AC.createGain();o.frequency.value=hi?1100:650;g.gain.setValueAtTime(.12,AC.currentTime);g.gain.exponentialRampToValueAtTime(.001,AC.currentTime+.05);o.connect(g).connect(AC.destination);o.start();o.stop(AC.currentTime+.06)}catch(e){}}
+
+/* 计时器管理 */
+const timers=new Set();
+const every=(fn,ms)=>{const id=setInterval(fn,ms);timers.add(id);return id};
+const clear=id=>{clearInterval(id);timers.delete(id)};
+let stoppers=[];
+function stopAll(){timers.forEach(clearInterval);timers.clear();stoppers.forEach(f=>{try{f()}catch(e){}});micStop();if(tts)try{tts.stop()}catch(e){}}
+
+/* 高亮带读 */
+function Reader(box){let n=0,tm=null;
+ return{set(t){box.innerHTML=[...t].map(c=>'<span>'+esc(c)+'</span>').join('');box.classList.remove('playing')},
+  play(rate,click,done){this.stop();const sp=box.children;let k=0;const t0=performance.now();box.classList.add('playing');[...sp].forEach(s=>s.classList.remove('done','cur','miss'));
+   let hold=0;tm=every(()=>{if(hold>0){hold--;return}if(k>0&&sp[k-1])sp[k-1].classList.remove('cur');while(k<sp.length&&/\s/.test(sp[k].textContent))k++;if(k>=sp.length){this.stop();done&&done((performance.now()-t0)/1000);return}
+    const ch=sp[k].textContent;sp[k].classList.add('cur','done');if(/[。！？；：!?;:]/.test(ch))hold=1;if(click)tick(!/[，。、；：！？,.;:!?“”]/.test(ch));k++},60000/rate)},
+  stop(){if(tm)clear(tm);tm=null;[...box.children].forEach(s=>s.classList.remove('cur'))},
+  mark(mask){box.classList.remove('playing');let i=0;[...box.children].forEach(s=>{s.classList.remove('miss','cur');if(/[一-鿿]/.test(s.textContent)){if(!mask[i])s.classList.add('miss');i++}})}}}
+function lcsMask(target,said){const a=[...target].filter(c=>/[一-鿿]/.test(c)),b=[...said].filter(c=>/[一-鿿]/.test(c));const m=a.length,n=b.length;const L=Array.from({length:m+1},()=>new Uint16Array(n+1));
+ for(let i=m-1;i>=0;i--)for(let j=n-1;j>=0;j--)L[i][j]=a[i]===b[j]?L[i+1][j+1]+1:Math.max(L[i+1][j],L[i][j+1]);
+ const mask=new Array(m).fill(false);let i=0,j=0;while(i<m&&j<n){if(a[i]===b[j]){mask[i]=true;i++;j++}else if(L[i+1][j]>=L[i][j+1])i++;else j++}return mask}
+const countFill=t=>FILL.reduce((s,f)=>s+(String(t).split(f).length-1),0);
+
+/* ---------- 今日 ---------- */
+function dayNo(){const s=st.start||today();return Math.floor((pYmd(today())-pYmd(s))/864e5)+1}
+function curWeek(){return Math.min(8,Math.max(1,Math.ceil(dayNo()/7)))}
+function curPhase(){return Math.floor((curWeek()-1)/2)}
+function streak(){let n=0,d=new Date();const has=k=>{const r=st.days[k];return r&&Object.values(r.done||{}).some(Boolean)};if(!has(ymd(d)))d.setDate(d.getDate()-1);while(has(ymd(d))){n++;d.setDate(d.getDate()-1)}return n}
+function lastVal(kinds,key){for(let i=logs.length-1;i>=0;i--){const l=logs[i];if(kinds.includes(l.kind)&&l[key]!=null&&l[key]!=='')return l[key]}return null}
+function renderStats(){$('#sStreak').textContent=streak();const s=lastVal(['speed','self'],'spd');$('#sSpd').textContent=s==null?'—':Math.round(s);const f=lastVal(['filler','self'],'fil');$('#sFil').textContent=f==null?'—':(+f).toFixed(1)}
+function renderToday(){
+ const dn=dayNo(),w=curWeek(),p=curPhase();
+ $('#hWeek').textContent=dn<1?'还有'+(1-dn)+'天开始':dn>56?'8周已完成 · 保持期':'第'+w+'周 · 第'+(((dn-1)%7)+1)+'天 · 训练第'+dn+'天';
+ $('#hTitle').textContent='阶段'+'一二三四'[p]+'：'+PH[p].n;
+ $('#hFocus').textContent=PH[p].t+'。本周重点：'+WEEK[w-1];
+ const T=TASKS[p],r=st.days[today()]||{done:{}};let dc=0,mins=0;
+ $('#tasks').innerHTML=T.map(t=>{const d=!!(r.done||{})[t.id];if(d)dc++;mins+=t.m;return`<label class="task${d?' done':''}"><input type="checkbox" data-t="${t.id}"${d?' checked':''}><span class="slot">${t.s}</span><span class="tl">${esc(t.l)} <span class="mut sm">${t.m}分钟</span></span>${t.h?`<a class="btn" href="#${t.h}" style="min-height:38px;padding:4px 12px">去练</a>`:'<span></span>'}</label>`}).join('');
+ $('#tMin').textContent='共约'+mins+'分钟';
+ const pc=Math.round(dc/T.length*100);$('#ringP').textContent=pc+'%';$('#ringC').setAttribute('stroke-dashoffset',276.5*(1-pc/100));
+ $('#acc').textContent=PH[p].acc;renderAcc(p);renderBase();
+ $('#phases').innerHTML=PH.map((x,i)=>`<div class="${i===p?'cur':''}"><span>第${i*2+1}–${i*2+2}周</span><b>${x.n}</b></div>`).join('');
+ $('#startDate').value=st.start||today();$('#startNote').textContent=st.start?'':'默认从今天开始';
+ renderStats()}
+function renderAcc(p){st.acc=st.acc||{};const a=st.acc['p'+p]||[];
+ $('#accList').innerHTML=ACC[p].map((t,i)=>`<label class="task${a[i]?' done':''}" style="grid-template-columns:auto minmax(0,1fr)"><input type="checkbox" data-acc="${i}"${a[i]?' checked':''}><span class="tl">${t}</span></label>`).join('');
+ const n=a.filter(Boolean).length,spd=lastVal(['speed','self'],'spd'),fil=lastVal(['filler','self'],'fil'),it=logs.filter(l=>l.kind==='interrupt').slice(-1)[0];
+ const data=[p===2&&spd!=null?'最近语速 '+Math.round(spd)+' 字/分':'',p===2&&fil!=null?'最近口头禅 '+(+fil).toFixed(1)+' 次/分（3分钟约 '+Math.round(fil*3)+' 次）':'',p===2&&it?'最近抗打岔：平均 '+it.avg+' 秒回到主线':''].filter(Boolean);
+ $('#accData').innerHTML=(n===ACC[p].length?'<b style="color:var(--ok)">本阶段已全部达标。</b> ':'已达标 '+n+' / '+ACC[p].length+'。')+esc(data.join('；'))}
+$('#accList').addEventListener('change',e=>{const i=e.target.dataset.acc;if(i==null)return;const p=curPhase();st.acc=st.acc||{};const a=st.acc['p'+p]=st.acc['p'+p]||[];a[+i]=e.target.checked;save();renderAcc(p)});
+function renderBase(){const first=(kinds,k)=>{for(const l of logs)if(kinds.includes(l.kind)&&l[k]!=null&&l[k]!=='')return +l[k];return null};
+ const rows=[['语速（字/分）',first(['speed','self'],'spd'),lastVal(['speed','self'],'spd'),v=>Math.round(v),'目标220–260'],['口头禅（次/分）',first(['filler','speed','self'],'fil'),lastVal(['filler','speed','self'],'fil'),v=>(+v).toFixed(1),'目标≤2'],['自测总分（/30）',first(['self'],'score'),lastVal(['self'],'score'),v=>Math.round(v),'目标≥24']];
+ $('#base').innerHTML=rows.some(r=>r[1]!=null)?`<div class="scroll"><table><thead><tr><th>指标</th><th>第一次</th><th>最近</th><th>目标</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]==null?'—':r[3](r[1])}</td><td><b>${r[2]==null?'—':r[3](r[2])}</b></td><td class="mut">${r[4]}</td></tr>`).join('')}</tbody></table></div>`:'<p class="sm mut" style="margin:0">还没有数据。今天先做一次语速测试和自测打分，作为你的起点。</p>'}
+$('#tasks').addEventListener('change',e=>{const id=e.target.dataset.t;if(id)markDone(id,e.target.checked)});
+$('#startDate').addEventListener('change',e=>{if(!e.target.value)return;st.start=e.target.value;startEdited=true;save();renderToday();renderMetroSug()});
+$('#wave').innerHTML=Array.from({length:48},(_,i)=>`<i style="height:${Math.round(18+70*Math.abs(Math.sin(i*.55)*Math.cos(i*.13)))}%"></i>`).join('');
+
+/* ---------- 气息 ---------- */
+let brPh=0,brT0=0,brTm=null;
+function brGoal(){const w=curWeek();return w<=1?15:w<=2?20:w<=4?25:30}
+function renderBreath(){const t=st.best[today()]||0;$('#brToday').firstChild.textContent=t;$('#brBest').firstChild.textContent=Math.max(0,...Object.values(st.best));$('#brGoal').firstChild.textContent=brGoal();$('#brRounds').textContent=(st.days[today()]||{}).br||0}
+function brReset(){const o=$('#orb');o.style.transform='scale(.6)';$('#orbT').textContent='准备';$('#orbN').textContent='0';$('#brGo').disabled=false;$('#brEnd').disabled=true;brPh=0}
+stoppers.push(()=>{if(brPh)brReset()});
+$('#brGo').onclick=()=>{brPh=1;$('#brGo').disabled=true;const o=$('#orb');let s=0;$('#orbT').textContent='鼻吸';o.style.transitionDuration='4s';o.style.transform='scale(1)';
+ brTm=every(()=>{s++;if(brPh===1){$('#orbN').textContent=s;if(s>=4){brPh=2;s=0;$('#orbT').textContent='屏住'}}else if(brPh===2){$('#orbN').textContent=s;if(s>=2){brPh=3;s=0;brT0=Date.now();$('#orbT').textContent='嘶——呼出';$('#brEnd').disabled=false;o.style.transitionDuration=brGoal()+'s';o.style.transform='scale(.6)'}}else if(brPh===3){$('#orbN').textContent=s}},1000)};
+$('#brEnd').onclick=()=>{if(brPh!==3)return;const sec=Math.round((Date.now()-brT0)/1000);clear(brTm);const d=today();st.best[d]=Math.max(st.best[d]||0,sec);const r=dayRec();r.br=(r.br||0)+1;editedDays.add(d);if(r.br>=5)r.done.breath=true;save();brReset();$('#orbT').textContent='本轮';$('#orbN').textContent=sec+'秒';renderBreath()};
+
+/* ---------- 口部操 ---------- */
+$('#moves').innerHTML=MOVES.map(m=>`<li><b>${m.n}</b><span class="sm">${m.s}秒</span><span class="sm" style="grid-column:1/-1">${m.d}</span><span class="pb"><i></i></span></li>`).join('');
+let mTm=null;
+function mStop(){if(mTm)clear(mTm);mTm=null;$$('#moves li').forEach(l=>{l.classList.remove('cur')})}
+stoppers.push(mStop);
+$('#mStop').onclick=mStop;
+$('#mGo').onclick=()=>{mStop();const li=$$('#moves li');li.forEach(l=>{l.classList.remove('fin');l.querySelector('i').style.width='0'});let k=0,s=0;const start=()=>{li[k].classList.add('cur');li[k].scrollIntoView({block:'nearest'});if($('#mSay').checked)say(MOVES[k].n+'。'+MOVES[k].d)};start();
+ mTm=every(()=>{s++;li[k].querySelector('i').style.width=(s/MOVES[k].s*100)+'%';if(s>=MOVES[k].s){li[k].classList.remove('cur');li[k].classList.add('fin');k++;s=0;if(k>=MOVES.length){mStop();markDone('mouth');return}start()}},1000)};
+
+/* ---------- 绕口令 ---------- */
+let twI=0,twRate=90;const twR=Reader($('#twText'));
+$('#twGroups').innerHTML=TW.map((t,i)=>`<button class="btn${i?'':' on'}" data-i="${i}">${t.g}</button>`).join('');
+function twSet(i){twI=i;twR.set(TW[i].t);$$('#twGroups .btn').forEach(b=>b.classList.toggle('on',+b.dataset.i===i));$('#twAcc').textContent=''}
+function twCount(){const r=dayRec();return r.tw||0}
+$('#twGroups').onclick=e=>{const b=e.target.closest('[data-i]');if(b){twR.stop();twSet(+b.dataset.i)}};
+$('#twSpeed').onclick=e=>{const b=e.target.closest('[data-r]');if(!b)return;twRate=+b.dataset.r;$$('#twSpeed .btn').forEach(x=>x.classList.toggle('on',x===b))};
+$('#twPlay').onclick=()=>{ensureAudio();twR.play(twRate,false)};
+$('#twHear').onclick=()=>say(TW[twI].t,twRate<=90?.75:twRate>=240?1.4:1);
+$('#twRep').onclick=()=>{const r=dayRec();r.tw=(r.tw||0)+1;editedDays.add(today());if(r.tw>=7)r.done.twister=true;save();$('#twCount').textContent=r.tw;renderToday()};
+let twHeard='';
+$('#twMic').onclick=()=>{if(micOn){micStop();return}twHeard='';twR.set(TW[twI].t);$('#twMic').textContent='停止检测';
+ micStart({p:t=>{$('#twAcc').textContent='听到：'+twHeard+t},f:t=>{twHeard+=t},s:s=>{if(s==='idle'){$('#twMic').textContent='跟读检测';if(twHeard){const m=lcsMask(TW[twI].t,twHeard);twR.mark(m);const a=Math.round(m.filter(Boolean).length/m.length*100);$('#twAcc').textContent='· 识别准确率 '+a+'%（红色波浪线是没被听清的字）';addLog({kind:'twister',acc:a,g:TW[twI].g});$('#twRep').click()}}}})};
+stoppers.push(()=>twR.stop());
+$('#twCheck').onclick=()=>{const v=$('#twType').value.trim();if(!v){$('#twAcc').textContent='· 先用输入法语音键念一遍';return}twR.set(TW[twI].t);const m=lcsMask(TW[twI].t,v);twR.mark(m);const a=Math.round(m.filter(Boolean).length/m.length*100);$('#twAcc').textContent='· 识别准确率 '+a+'%（红色波浪线是没被听清的字）';addLog({kind:'twister',acc:a,g:TW[twI].g});$('#twType').value='';$('#twRep').click()};
+
+/* ---------- 节拍朗读 ---------- */
+const mtR=Reader($('#mtText'));
+$('#mtPick').innerHTML=PASS.map((p,i)=>`<option value="${i}">${p.n}</option>`).join('')+TW.map((t,i)=>`<option value="t${i}">绕口令：${t.g}</option>`).join('')+'<option value="c">自定义文字</option>';
+function mtTxt(){const v=$('#mtPick').value;if(v==='c')return $('#mtCustom').value.trim()||'请在上方输入框粘贴你的材料。';if(v[0]==='t')return TW[+v.slice(1)].t;return PASS[+v].t}
+function mtSet(){$('#mtCustom').style.display=$('#mtPick').value==='c'?'block':'none';mtR.set(mtTxt())}
+function renderMetroSug(){const w=curWeek();const s=w<=2?140:w<=4?200:Math.min(260,220+Math.floor(Math.max(0,dayNo()-29)/3)*10);$('#mtSug').textContent=s}
+$('#mtPick').onchange=mtSet;$('#mtCustom').oninput=()=>mtR.set(mtTxt());
+$('#mtBpm').oninput=e=>{$('#mtBpmV').textContent=e.target.value};
+$('#mtGo').onclick=()=>{ensureAudio();mtR.set(mtTxt());$('#mtRes').textContent='';const bpm=+$('#mtBpm').value;mtR.play(bpm,$('#mtClick').checked,sec=>{const n=han(mtTxt());const spd=Math.round(n/(sec/60));$('#mtRes').textContent='读完 '+n+' 字，用时 '+sec.toFixed(1)+' 秒，相当于每分钟 '+spd+' 字。';addLog({kind:'metro',bpm,spd});markDone(curPhase()===0?'chop':'metro')})};
+$('#mtStop').onclick=()=>mtR.stop();
+stoppers.push(()=>mtR.stop());
+
+/* ---------- 语速测试 ---------- */
+$('#spPick').innerHTML=PASS.map((p,i)=>`<option value="${i}">${p.n}（${han(p.t)}字）</option>`).join('');
+const spShow=()=>{$('#spText').textContent=PASS[+$('#spPick').value].t};$('#spPick').onchange=spShow;
+$('#spMode').onclick=e=>{const b=e.target.closest('[data-m]');if(!b)return;$$('#spMode .btn').forEach(x=>x.classList.toggle('on',x===b));$('#spRead').hidden=b.dataset.m!=='read';$('#spFree').hidden=b.dataset.m==='read'};
+function spResult(spd,extra){$('#spRes').textContent=spd+' 字/分';const pt=$('#spPt');pt.style.display='block';pt.style.left=Math.min(100,spd/400*100)+'%';
+ $('#spTip').textContent=(spd<200?'偏慢：先把结构想好再开口，用节拍器从200拍起练。':spd<220?'接近目标，再提一点。':spd<=260?'在目标区间内，保持住，重点句放慢。':spd<=300?'偏快：在重点句、数字和结论处主动停顿。':'太快了：先求清楚，再求速度。')+(extra||'')}
+let spT0=0,spTm=null;
+$('#spGo').onclick=()=>{spT0=performance.now();if(spTm)clear(spTm);spTm=every(()=>{$('#spClock').textContent=((performance.now()-spT0)/1000).toFixed(1)},100)};
+$('#spEnd').onclick=()=>{if(!spTm)return;clear(spTm);spTm=null;const sec=(performance.now()-spT0)/1000;if(sec<5)return;const spd=Math.round(han(PASS[+$('#spPick').value].t)/(sec/60));spResult(spd);addLog({kind:'speed',spd,mode:'朗读'})};
+let sfTxt='',sfT0=0,sfTm=null;
+$('#sfGo').onclick=()=>{sfTxt='';$('#sfTxt').textContent='';if(!micStart({p:t=>{$('#sfTxt').textContent=sfTxt+t},f:t=>{sfTxt+=t;$('#sfTxt').textContent=sfTxt},s:s=>{if(s==='idle')sfFinish()}}))return;sfT0=Date.now();sfTm=every(()=>{$('#sfClock').textContent=Math.round((Date.now()-sfT0)/1000)},500)};
+$('#sfEnd').onclick=()=>micStop();
+let s2T0=0,s2Tm=null;
+$('#stGo2').onclick=()=>{$('#sfType').value='';s2T0=Date.now();if(s2Tm)clear(s2Tm);s2Tm=every(()=>{$('#stClock2').textContent=Math.round((Date.now()-s2T0)/1000)},500);$('#sfType').focus()};
+$('#stEnd2').onclick=()=>{if(!s2Tm)return;clear(s2Tm);s2Tm=null;const sec=(Date.now()-s2T0)/1000,t=$('#sfType').value;if(sec<10||han(t)<10){$('#spTip').textContent='时间或文字太少，至少讲30秒再结束。';return}const spd=Math.round(han(t)/(sec/60)),fc=countFill(t),fil=+(fc/(sec/60)).toFixed(1);spResult(spd,' 识别到口头禅 '+fc+' 次（每分钟 '+fil+' 次，输入法可能漏掉“嗯、啊”）。');addLog({kind:'speed',spd,fil,mode:'自由说'})};
+function sfFinish(){if(!sfTm)return;clear(sfTm);sfTm=null;const sec=(Date.now()-sfT0)/1000;if(sec<10||!sfTxt)return;const spd=Math.round(han(sfTxt)/(sec/60)),fc=countFill(sfTxt),fil=+(fc/(sec/60)).toFixed(1);spResult(spd,' 识别到口头禅 '+fc+' 次（每分钟 '+fil+' 次）。');addLog({kind:'speed',spd,fil,mode:'自由说'})}
+
+/* ---------- 口头禅 ---------- */
+let fl={},flT0=0,flTm=null,flTxt='',flDur=120;
+function flReset(){fl={};FILL.concat('其他').forEach(f=>fl[f]=0);renderFl()}
+function renderFl(){$('#flBtns').innerHTML=Object.keys(fl).map(k=>`<button class="btn" data-f="${k}">${k}<small>${fl[k]}次</small></button>`).join('');const tot=Object.values(fl).reduce((a,b)=>a+b,0);$('#flTotal').textContent=tot;const min=flT0?Math.max((Math.min(Date.now()-flT0,flDur*1000))/60000,.25):flDur/60;$('#flRate').textContent=(tot/min).toFixed(1)}
+$('#flBtns').onclick=e=>{const b=e.target.closest('[data-f]');if(b){fl[b.dataset.f]++;renderFl()}};
+$('#flNew').onclick=()=>{$('#flTopic').textContent=pick(TOPICS)};
+$('#flDur').onchange=e=>{flDur=+e.target.value;$('#flClock').textContent=mmss(flDur)};
+function flAuto(){const add=t=>{FILL.forEach(f=>{fl[f]+=String(t).split(f).length-1});renderFl()};return add}
+$('#flGo').onclick=()=>{flReset();flTxt='';$('#flTxt').textContent='';$('#flType').value='';flDur=+$('#flDur').value;flT0=Date.now();const add=flAuto();
+ micStart({p:t=>{$('#flTxt').textContent=flTxt+t},f:t=>{flTxt+=t;$('#flTxt').textContent=flTxt;add(t)},s:()=>{}});
+ if(flTm)clear(flTm);flTm=every(()=>{const left=flDur-(Date.now()-flT0)/1000;$('#flClock').textContent=mmss(left);renderFl();if(left<=0)flFinish()},500)};
+$('#flEnd').onclick=()=>flFinish();
+async function flFinish(){if(!flTm)return;clear(flTm);flTm=null;await micStop();const ty=$('#flType').value;if(!dict&&ty.trim()){FILL.forEach(f=>{fl[f]+=ty.split(f).length-1});renderFl()}const sec=Math.min((Date.now()-flT0)/1000,flDur);const tot=Object.values(fl).reduce((a,b)=>a+b,0);const fil=+(tot/(sec/60)).toFixed(1);$('#flRate').textContent=fil;addLog({kind:'filler',fil,tot,sec:Math.round(sec)});markDone('filler');$('#flClock').textContent='完成'}
+stoppers.push(()=>{if(flTm){clear(flTm);flTm=null}});
+
+/* ---------- 即兴 ---------- */
+let imFw='PREP',imTm=null,imTxt='',imPhase=0;
+$('#imFw').innerHTML=Object.keys(FW).map(k=>`<button class="btn${k===imFw?' on':''}" data-k="${k}">${k}<span class="sm mut" style="font-weight:400">${FW[k].d}</span></button>`).join('');
+function imSteps(cur){$('#imSteps').innerHTML=FW[imFw].s.map((s,i)=>`<div class="${i===cur?'cur':''}"><b>${s[0]}</b> · ${s[1]}</div>`).join('')}
+$('#imFw').onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;imFw=b.dataset.k;$$('#imFw .btn').forEach(x=>x.classList.toggle('on',x===b));imSteps(-1)};
+$('#imNew').onclick=()=>{$('#imTopic').textContent=pick(TOPICS);$('#imOwn').value=''};
+$('#imOwn').oninput=e=>{if(e.target.value.trim())$('#imTopic').textContent=e.target.value.trim()};
+$('#imGo').onclick=()=>{if(imTm)clear(imTm);imTxt='';$('#imTxt').textContent='';$('#imAiOut').textContent='';
+ micStart({p:t=>{if(imPhase===2)$('#imTxt').textContent=imTxt+t},f:t=>{if(imPhase===2){imTxt+=t;$('#imTxt').textContent=imTxt}},s:()=>{}});
+ let left=+$('#imPrep').value;imPhase=1;$('#imPhase').textContent='秒 准备';$('#imClock').textContent=left;imSteps(-1);
+ const dur=+$('#imDur').value,S=FW[imFw].s,W=S.reduce((a,s)=>a+s[2],0);let t=0;
+ imTm=every(()=>{if(imPhase===1){left--;$('#imClock').textContent=left;if(left<=0){imPhase=2;tick(1);$('#imPhase').textContent='秒 开讲';}}else{t++;$('#imClock').textContent=mmss(dur-t);let acc=0,cur=0;for(let i=0;i<S.length;i++){acc+=S[i][2]/W*dur;if(t<acc){cur=i;break}cur=i}imSteps(cur);if(t>=dur)imFinish()}},1000)};
+$('#imEnd').onclick=()=>imFinish();
+async function imFinish(){if(!imTm)return;clear(imTm);imTm=null;const was=imPhase;imPhase=0;await micStop();$('#imPhase').textContent='结束';imSteps(-1);if(was===2){addLog({kind:'impromptu',topic:$('#imTopic').textContent,fw:imFw});markDone(curPhase()===1?'fw':'imp')}}
+$('#imAi').onclick=()=>{const said=(imTxt||'')+'\n'+$('#imNotes').value;if(!said.trim()){$('#imAiOut').textContent='先讲一次，或把要点打在上面的输入框里。';return}
+ ask(`你是一位严格但友善的演讲教练。学员是企业IT工程师，正在训练结构化表达。话题：「${$('#imTopic').textContent}」；要求使用的框架：${imFw}（步骤：${FW[imFw].s.map(s=>s[0]).join('→')}）。下面是他发言的语音转写或要点（可能有识别错误）。请用简体中文纯文本回答，不要使用Markdown符号，分为：
+1. 一句话总评
+2. 结构：第一句是不是结论？各步骤是否齐全、顺序是否正确？
+3. 语言：口头禅、重复、跑题的地方
+4. 改进示范：按${imFw}框架重写成150字以内的版本
+5. 下次只改一个点
+发言内容：
+${said.slice(0,3000)}`,$('#imAiOut'))};
+stoppers.push(()=>{if(imTm){clear(imTm);imTm=null;imPhase=0}});
+
+/* ---------- 抗打岔 ---------- */
+let itTm=null,itAt=[],itRec=[],itQs=[],itT=0,itWait=0;
+$('#itTopic').value=pick(TOPICS);
+$('#itGo').onclick=()=>{if(itTm)clear(itTm);const n=+$('#itN').value,dur=180;itAt=[];for(let i=0;i<n;i++)itAt.push(Math.round(30+(i+Math.random()*.7)*(130/n)));itQs=[...QS].sort(()=>Math.random()-.5).slice(0,n);itRec=[];itT=0;itWait=0;$('#itRes').textContent='';$('#itMainShow').textContent=$('#itMain').value||'（未填写）';const useMic=micStart({p:()=>{},f:()=>{},s:()=>{}});
+ itTm=every(()=>{if(itWait){return}itT++;$('#itClock').textContent=mmss(dur-itT);const k=itAt.indexOf(itT);if(k>=0){itWait=Date.now();$('#itQ').textContent=itQs[k];$('#itPop').hidden=false;tick(1);if(!useMic)say(itQs[k])}if(itT>=dur)itFinish()},1000)};
+$('#itBack').onclick=()=>{if(!itWait)return;itRec.push(Math.round((Date.now()-itWait)/1000));itWait=0;$('#itPop').hidden=true};
+$('#itEnd').onclick=()=>itFinish();
+function itFinish(){if(!itTm)return;clear(itTm);itTm=null;$('#itPop').hidden=true;micStop();if(itWait){itRec.push(Math.round((Date.now()-itWait)/1000));itWait=0}
+ const avg=itRec.length?(itRec.reduce((a,b)=>a+b,0)/itRec.length).toFixed(0):0;$('#itRes').textContent=`本次被打断 ${itRec.length} 次，平均 ${avg} 秒回到主线（${itRec.join('、')||'—'} 秒）。\n回想一下：每次回来时有没有用路标语言？结尾有没有重申主线？`;if(itRec.length){addLog({kind:'interrupt',n:itRec.length,avg:+avg});markDone('intr')}}
+stoppers.push(()=>{if(itTm){clear(itTm);itTm=null;itWait=0;$('#itPop').hidden=true}});
+
+/* ---------- 金字塔 ---------- */
+let olCur={id:null,title:'',c:'',p:[['',''],['',''],['','']]};
+$('#olPts').innerHTML=[0,1,2].map(i=>`<div class="card" style="padding:12px"><label class="sm mut" for="olP${i}">支撑点${'一二三'[i]}</label><input id="olP${i}" data-p="${i}" data-k="0"><label class="sm mut" for="olE${i}" style="display:block;margin-top:6px">事实 / 数据</label><input id="olE${i}" data-p="${i}" data-k="1"></div>`).join('');
+function olRead(){olCur.title=$('#olTitle').value;olCur.c=$('#olC').value;[0,1,2].forEach(i=>{olCur.p[i]=[$('#olP'+i).value,$('#olE'+i).value]})}
+function olFill(){$('#olTitle').value=olCur.title;$('#olC').value=olCur.c;[0,1,2].forEach(i=>{$('#olP'+i).value=olCur.p[i][0];$('#olE'+i).value=olCur.p[i][1]});olDraw()}
+function olDraw(){$('#olPyr').innerHTML=`<div class="tp">${esc(olCur.c||'一句话结论')}</div><div class="lv">${olCur.p.map((p,i)=>`<div class="pt">${esc(p[0]||'支撑点'+'一二三'[i])}</div>`).join('')}</div><div class="lv">${olCur.p.map(p=>`<div class="ev">${esc(p[1]||'事实/数据')}</div>`).join('')}</div>`;
+ const c=olCur.c.trim(),pts=olCur.p.map(p=>p[0].trim()),ev=olCur.p.map(p=>p[1].trim());
+ const chk=[[c.length>0&&c.length<=40,'结论是一句话（40字以内）'],[!/^(关于|介绍|汇报)/.test(c)&&c.length>0,'结论是一个判断或建议，而不是“关于……”的标题'],[pts.every(Boolean),'三个支撑点都已填写'],[ev.filter(e=>/\d|[一二三四五六七八九十百千万]/.test(e)).length>=2,'至少两个证据带数字'],[new Set(pts.filter(Boolean)).size===pts.filter(Boolean).length,'支撑点之间没有重复']];
+ $('#olChk').innerHTML=chk.map(x=>`<div style="padding:4px 0">${x[0]?'<b style="color:var(--ok)">✓</b>':'<b style="color:var(--red)">○</b>'} ${x[1]}</div>`).join('')+'<div class="mut" style="padding-top:6px">还要自己判断：三点是否互相独立（不重叠）、合起来是否完整（MECE）。</div>'}
+$('#v-outline').addEventListener('input',e=>{if(e.target.closest('.of')){olRead();olDraw()}});
+function olText(){return`${olCur.title}\n结论：${olCur.c}\n`+olCur.p.map((p,i)=>`${i+1}. ${p[0]}\n   证据：${p[1]}`).join('\n')}
+$('#olSave').onclick=()=>{olRead();if(!olCur.c&&!olCur.title)return;const o=JSON.parse(JSON.stringify(olCur));if(!o.id){o.id='o'+Date.now();olCur.id=o.id}o.date=today();const i=st.outlines.findIndex(x=>x.id===o.id);if(i>=0)st.outlines[i]=o;else st.outlines.unshift(o);save();renderOl();markDone('pyr')};
+$('#olNew').onclick=()=>{olCur={id:null,title:'',c:'',p:[['',''],['',''],['','']]};olFill();$('#olAiOut').textContent=''};
+$('#olCopy').onclick=e=>copy(olText(),e.target);
+$('#olAi').onclick=()=>{olRead();if(!olCur.c){$('#olAiOut').textContent='先写一句结论。';return}ask(`你是结构化表达教练，熟悉金字塔原理和MECE原则。请检查下面这份讲话大纲，用简体中文纯文本回答，不要Markdown符号：1. 结论是否清楚有力（给出更好的一句话写法）2. 三个支撑点是否互相独立、合起来完整，有无更好的分组 3. 证据是否具体，缺哪些数据 4. 按这份大纲给出30秒开场示范。\n\n${olText()}`,$('#olAiOut'))};
+function renderOl(){$('#olList').innerHTML=st.outlines.length?st.outlines.map(o=>`<div class="row" style="justify-content:space-between;border-bottom:1px solid var(--line);padding:8px 0"><span><b>${esc(o.title||o.c)}</b> <span class="mut">${esc(o.date||'')}</span></span><span class="row"><button class="btn" data-ol="${esc(o.id)}" style="min-height:38px">打开</button><button class="btn" data-old="${esc(o.id)}" style="min-height:38px">删除</button></span></div>`).join(''):'<p class="mut">还没有保存的大纲。</p>'}
+$('#olList').onclick=e=>{const a=e.target.dataset.ol,d=e.target.dataset.old;if(a){olCur=JSON.parse(JSON.stringify(st.outlines.find(o=>o.id===a)));olFill()}if(d){st.outlines=st.outlines.filter(o=>o.id!==d);save();renderOl()}};
+
+/* ---------- 汇报演练 ---------- */
+function rhPlan(){const tot=+$('#rhTot').value*60,W=SECS.reduce((a,s)=>a+s.r,0);return SECS.map(s=>Math.round(s.r/W*tot))}
+function renderRh(){const R=st.report;$('#rhTitle').value=R.title||'';$('#rhTot').value=R.tot||15;const pl=rhPlan();
+ $('#rhSecs').innerHTML=SECS.map((s,i)=>`<div class="sec"><div class="hd"><span>${i+1}. ${s.n}</span><span class="mut sm">${mmss(pl[i])}</span></div><div class="sm mut">${s.q} 必备：${s.e}</div><textarea data-s="${i}" style="margin-top:8px;min-height:70px" placeholder="关键词，每行一条">${esc(R.secs[i]||'')}</textarea></div>`).join('')}
+$('#rhSecs').addEventListener('input',e=>{const i=e.target.dataset.s;if(i!=null){st.report.secs[+i]=e.target.value;save()}});
+$('#rhTitle').oninput=e=>{st.report.title=e.target.value;save()};
+$('#rhTot').onchange=e=>{st.report.tot=+e.target.value;save();renderRh()};
+$('#rhCopy').onclick=e=>copy((st.report.title||'技术汇报')+'\n'+SECS.map((s,i)=>`${i+1}. ${s.n}（${mmss(rhPlan()[i])}）\n${st.report.secs[i]||''}`).join('\n'),e.target);
+let stI=0,stT0=0,stSec0=0,stTm=null,stUsed=[];
+function stShow(){const pl=rhPlan();$('#stName').textContent=(stI+1)+'. '+SECS[stI].n;$('#stCue').textContent=st.report.secs[stI]||SECS[stI].e;$('#stPlan').textContent='本段计划 '+mmss(pl[stI]);$('#stBar').innerHTML=SECS.map((s,i)=>`<i class="${i<stI?'dn':i===stI?'on':''}" style="flex:${s.r}"></i>`).join('')}
+function stTickF(){const pl=rhPlan(),now=Date.now(),sec=(now-stSec0)/1000,tot=(now-stT0)/1000;$('#stClk').textContent=mmss(sec);$('#stClk').classList.toggle('over',sec>pl[stI]);$('#stTot').textContent='总计 '+mmss(tot)+' / '+mmss(pl.reduce((a,b)=>a+b,0))}
+function stGo(d){stUsed[stI]=(stUsed[stI]||0)+(Date.now()-stSec0)/1000;stI+=d;stSec0=Date.now();if(stI>=SECS.length){stDone();return}stI=Math.max(0,stI);stShow();stTickF()}
+function stDone(){if(stTm)clear(stTm);stTm=null;$('#stage').hidden=true;const pl=rhPlan();const tot=stUsed.reduce((a,b)=>a+(b||0),0);
+ $('#rhRes').textContent='本次演练总用时 '+mmss(tot)+'\n'+SECS.map((s,i)=>`${s.n}：${mmss(stUsed[i]||0)}（计划 ${mmss(pl[i])}）${(stUsed[i]||0)>pl[i]*1.2?' 超时':''}`).join('\n')+'\n下一步：看录像，到“自测与进度”打分。';
+ if(tot>60){addLog({kind:'rehearse',sec:Math.round(tot)});markDone('reh')}}
+$('#rhGo').onclick=()=>{stI=0;stUsed=[];stT0=stSec0=Date.now();$('#stage').hidden=false;stShow();stTickF();stTm=every(stTickF,500)};
+$('#stNext').onclick=()=>stGo(1);$('#stPrev').onclick=()=>{if(stI>0)stGo(-1)};$('#stEnd').onclick=()=>{stUsed[stI]=(stUsed[stI]||0)+(Date.now()-stSec0)/1000;stI=SECS.length;stDone()};
+document.addEventListener('keydown',e=>{if($('#stage').hidden)return;if(e.key==='ArrowRight'||e.key===' '){e.preventDefault();stGo(1)}if(e.key==='ArrowLeft'&&stI>0)stGo(-1);if(e.key==='Escape')$('#stEnd').click()});
+function renderQa(){$('#qaList').innerHTML=st.qa.length?st.qa.map((q,i)=>`<div class="sec" style="margin-bottom:8px"><div class="hd"><span>${esc(q.q)}</span><button class="btn" data-qd="${i}" style="min-height:36px;padding:2px 10px">删除</button></div><textarea data-qa="${i}" style="margin-top:6px;min-height:60px" placeholder="一句话回答 + 一个理由或数据">${esc(q.a||'')}</textarea></div>`).join(''):'<p class="mut sm">还没有问题。可以从这些开始：成本多少？风险在哪？多久上线？谁来维护？</p>'}
+$('#qaAdd').onclick=()=>{const v=$('#qaNew').value.trim();if(!v)return;st.qa.push({q:v,a:''});$('#qaNew').value='';save();renderQa()};
+$('#qaList').addEventListener('input',e=>{const i=e.target.dataset.qa;if(i!=null){st.qa[+i].a=e.target.value;save()}});
+$('#qaList').onclick=e=>{const i=e.target.dataset.qd;if(i!=null){st.qa.splice(+i,1);save();renderQa()}};
+$('#qaAi').onclick=async()=>{if(!smp)return;const b=$('#qaAi');b.disabled=true;b.textContent='生成中……';try{const v=await smp.json(`你是企业管理层听众。下面是一份技术汇报的大纲。请预判听众最可能提出的10个问题，覆盖成本、风险、进度、人员、效果、与现有系统的关系。只返回JSON字符串数组，每个问题30字以内，用简体中文。\n题目：${st.report.title}\n`+SECS.map((s,i)=>s.n+'：'+(st.report.secs[i]||'')).join('\n'));(Array.isArray(v)?v:[]).slice(0,10).forEach(q=>{if(typeof q==='string')st.qa.push({q:q.slice(0,80),a:''})});save();renderQa()}catch(e){}b.disabled=false;b.textContent='AI预判提问'};
+let qaTm=null;
+function qaAsk(){const pool=st.qa.length?st.qa.map(q=>q.q):QS;$('#qaQ').textContent=pick(pool);let s=30;$('#qaClock').textContent=s;if(qaTm)clear(qaTm);qaTm=every(()=>{s--;$('#qaClock').textContent=s;if(s<=0){clear(qaTm);tick(1);$('#qaClock').textContent='时间到'}},1000)}
+$('#qaDrill').onclick=()=>{$('#qaBox').hidden=false;qaAsk();markDone('qa')};$('#qaNext').onclick=qaAsk;
+
+/* ---------- AI领导追问 ---------- */
+let cbMsgs=[],cbRound=0;
+function cbOutline(){return '汇报题目：'+(st.report.title||'（未填写）')+'\n'+SECS.map((s,i)=>s.n+'：'+(st.report.secs[i]||'（未填写）')).join('\n')}
+function cbAdd(me,text){const d=document.createElement('div');d.className='out';d.style.margin='6px 0';if(me){d.style.background='transparent';d.style.border='1.5px solid var(--line)'}d.textContent=(me?'我：':'领导：')+text;$('#cbLog').appendChild(d);return d}
+async function cbTurn(){if(!smp)return;$('#cbSend').disabled=true;const d=cbAdd(false,'……');try{const r=await smp(cbMsgs,{cache:false,onText:({text})=>{d.textContent='领导：'+text}});cbMsgs.push({role:'assistant',content:r.text});d.textContent='领导：'+r.text}catch(e){d.textContent=e&&e.code==='rate_limited'?'请求太频繁，稍后再试。':'AI暂时不可用。'}$('#cbSend').disabled=false}
+$('#cbGo').onclick=()=>{cbRound=1;$('#cbLog').innerHTML='';cbMsgs=[{role:'user',content:`你现在扮演一位务实、有点挑剔的企业管理层领导，正在听一位IT工程师做技术汇报。下面是他的汇报大纲：
+${cbOutline()}
+规则：一共问3个问题，一次只问一个，每个问题不超过40字，要具体（成本、风险、进度、效果、人员、为什么不选别的方案等）。我回答后，你先用不超过80字点评我的回答（是否先给结论、有没有数据、是否答非所问），再问下一个问题。第3个回答点评完后，给出总评：表现最好的一点、最需要改进的一点、1到10分的打分。用简体中文纯文本，不要使用Markdown符号。现在请问第1个问题。`}];
+ $('#cbAns').hidden=false;$('#cbSend').hidden=false;$('#cbMic').disabled=false;$('#cbGo').textContent='重新开始';cbTurn()};
+$('#cbSend').onclick=()=>{const v=$('#cbAns').value.trim();if(!v||!cbRound)return;micStop();cbMsgs.push({role:'user',content:v});cbAdd(true,v);$('#cbAns').value='';cbRound++;cbTurn();
+ if(cbRound>3){cbRound=0;$('#cbAns').hidden=true;$('#cbSend').hidden=true;$('#cbMic').disabled=true;addLog({kind:'coach'});markDone('qa')}};
+$('#cbMic').onclick=()=>{if(micOn){micStop();return}const b0=$('#cbAns').value;let acc='';micStart({p:t=>{$('#cbAns').value=b0+acc+t},f:t=>{acc+=t;$('#cbAns').value=b0+acc},s:s=>{$('#cbMic').textContent=s==='listening'?'停止录入':'语音回答'}})};
+
+/* ---------- 录音回听 ---------- */
+const MK=[['含糊','bad'],['口头禅','bad'],['卡壳','bad'],['跑题','bad'],['好停顿','good'],['好表达','good']];
+let rvMarks=[],rvURL=null,rvA=null,rvB=null,rvFileName='';
+const rvM=$('#rvMedia');
+$('#rvMk').innerHTML=MK.map(m=>`<button class="btn ${m[1]}" data-mk="${m[0]}">${m[0]}</button>`).join('');
+$('#rvFile').onchange=e=>{const f=e.target.files&&e.target.files[0];if(!f)return;if(rvURL)URL.revokeObjectURL(rvURL);rvURL=URL.createObjectURL(f);rvM.src=rvURL;rvM.hidden=false;rvM.style.maxHeight=f.type.startsWith('audio')?'64px':'';$('#rvCtl').hidden=false;rvFileName=f.name;$('#rvName').textContent=f.name;rvMarks=[];rvA=rvB=null;$('#rvAB').textContent='设A点';$('#rvMsg').textContent='';renderRv()};
+$('#rvCtl').addEventListener('click',e=>{const s=e.target.dataset.sk;if(s!=null){rvM.currentTime=Math.max(0,rvM.currentTime+(+s))}});
+$('#rvRate').onclick=e=>{const b=e.target.closest('[data-r]');if(!b)return;rvM.playbackRate=+b.dataset.r;$$('#rvRate .btn').forEach(x=>x.classList.toggle('on',x===b))};
+$('#rvAB').onclick=()=>{if(rvA==null){rvA=rvM.currentTime;$('#rvAB').textContent='设B点'}else if(rvB==null){rvB=Math.max(rvM.currentTime,rvA+1);$('#rvAB').textContent='取消循环 '+mmss(rvA)+'–'+mmss(rvB);rvM.currentTime=rvA}else{rvA=rvB=null;$('#rvAB').textContent='设A点'}};
+rvM.addEventListener('timeupdate',()=>{if(rvA!=null&&rvB!=null&&rvM.currentTime>=rvB)rvM.currentTime=rvA});
+$('#rvMk').onclick=e=>{const b=e.target.closest('[data-mk]');if(!b||!rvM.src)return;rvMarks.push({t:rvM.currentTime,k:b.dataset.mk});renderRv()};
+function rvDur(){const d=rvM.duration;return isFinite(d)&&d>0?d:Math.max(rvM.currentTime,1)}
+function renderRv(){const L=[...rvMarks].map((m,i)=>({...m,i})).sort((a,b)=>a.t-b.t);const bad=rvMarks.filter(m=>MK.find(x=>x[0]===m.k)[1]==='bad').length;
+ $('#rvList').innerHTML=L.length?L.map(m=>`<div class="mrow"><button class="btn" data-go="${m.t}" style="min-height:36px;padding:2px 10px">${mmss(m.t)}</button><b style="color:${MK.find(x=>x[0]===m.k)[1]==='bad'?'var(--red)':'var(--ok)'}">${m.k}</b><span></span><button class="btn" data-rm="${m.i}" style="min-height:36px;padding:2px 10px">删除</button></div>`).join(''):'<p class="mut">还没有标记。</p>';
+ $('#rvBad').textContent=bad;$('#rvRateN').textContent=(bad/(rvDur()/60)).toFixed(1)}
+$('#rvList').onclick=e=>{const g=e.target.dataset.go,r=e.target.dataset.rm;if(g!=null){rvM.currentTime=+g;rvM.play().catch(()=>{})}if(r!=null){rvMarks.splice(+r,1);renderRv()}};
+$('#rvSave').onclick=()=>{if(!rvM.src){return}const cnt={};rvMarks.forEach(m=>{cnt[m.k]=(cnt[m.k]||0)+1});const bad=rvMarks.filter(m=>MK.find(x=>x[0]===m.k)[1]==='bad').length;const dur=Math.round(rvDur());
+ addLog({kind:'review',name:rvFileName.slice(0,60),dur,bad,per:+(bad/(dur/60)).toFixed(1),cnt,note:$('#rvNote').value.trim().slice(0,200)});$('#rvMsg').textContent='已保存';markDone(curPhase()===2?'rv':curPhase()===3?'self':'note')};
+stoppers.push(()=>{try{rvM.pause()}catch(e){}});
+
+/* ---------- 自测与进度 ---------- */
+let sc=[0,0,0,0,0,0],chK='spd';
+function renderDims(){$('#dims').innerHTML=DIMS.map((d,i)=>`<div class="dim"><b>${d[0]}</b><div class="sm mut">5分：${d[1]}</div><div class="sc">${[1,2,3,4,5].map(n=>`<button data-d="${i}" data-n="${n}" class="${sc[i]===n?'on':''}" aria-label="${d[0]}${n}分">${n}</button>`).join('')}</div></div>`).join('');$('#lgTot').textContent=sc.every(Boolean)?'总分 '+sc.reduce((a,b)=>a+b,0)+' / 30':'每项1–5分'}
+$('#dims').onclick=e=>{const b=e.target.closest('[data-d]');if(b){sc[+b.dataset.d]=+b.dataset.n;renderDims()}};
+$('#lgSave').onclick=()=>{if(!sc.every(Boolean)){$('#lgTot').textContent='请先给6项都打分';return}const e={kind:'self',sc:[...sc],score:sc.reduce((a,b)=>a+b,0),note:$('#lgNote').value.trim()};const s=$('#lgSpd').value,f=$('#lgFil').value;if(s)e.spd=+s;if(f)e.fil=+f;addLog(e);sc=[0,0,0,0,0,0];$('#lgNote').value='';$('#lgSpd').value='';$('#lgFil').value='';renderDims();markDone(curPhase()===3?'self':'note');renderLog()};
+$('#chM').onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;chK=b.dataset.k;$$('#chM .btn').forEach(x=>x.classList.toggle('on',x===b));drawChart()};
+const KK={spd:['speed','self'],fil:['filler','speed','self'],score:['self']};
+const okLog=(l,k)=>KK[k].includes(l.kind)&&l[k]!=null&&l[k]!=='';
+function series(){const k=chK;return logs.filter(l=>okLog(l,k)).map(l=>({t:l.t,v:+l[k]}))}
+function drawChart(){const svg=$('#chart');const W=svg.clientWidth||600,H=260,P={l:40,r:12,t:14,b:28};const pts=series();const cs=getComputedStyle(document.body);
+ const ink=cs.color;svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+ if(!pts.length){svg.innerHTML=`<text x="${W/2}" y="${H/2}" text-anchor="middle" fill="currentColor" opacity=".6" font-size="15">还没有数据，做一次测试后这里会出现曲线</text>`;$('#chNote').textContent='';return}
+ const tg=chK==='spd'?[220,260]:chK==='fil'?[0,2]:[24,30];const vs=pts.map(p=>p.v).concat(tg);let lo=Math.min(...vs),hi=Math.max(...vs);if(chK==='score'){lo=6;hi=30}lo=Math.max(0,lo-(hi-lo)*.1);hi=hi+(hi-lo)*.1||1;
+ const t0=pts[0].t,t1=pts[pts.length-1].t||t0+1,X=t=>P.l+(t1===t0?.5:(t-t0)/(t1-t0))*(W-P.l-P.r),Y=v=>P.t+(1-(v-lo)/(hi-lo))*(H-P.t-P.b);
+ const ticks=[lo,(lo+hi)/2,hi].map(v=>`<text x="${P.l-6}" y="${Y(v)+4}" text-anchor="end" font-size="12" fill="currentColor" opacity=".6">${Math.round(v)}</text><line x1="${P.l}" x2="${W-P.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="currentColor" opacity=".12"/>`).join('');
+ const band=`<rect x="${P.l}" width="${W-P.l-P.r}" y="${Y(tg[1])}" height="${Math.max(2,Y(tg[0])-Y(tg[1]))}" fill="${getComputedStyle(root).getPropertyValue('--ok')}" opacity=".18"/><text x="${W-P.r-4}" y="${Y(tg[1])-4}" text-anchor="end" font-size="12" fill="currentColor" opacity=".7">目标区间</text>`;
+ const path=pts.map((p,i)=>(i?'L':'M')+X(p.t).toFixed(1)+','+Y(p.v).toFixed(1)).join('');
+ const dots=pts.map(p=>`<circle cx="${X(p.t)}" cy="${Y(p.v)}" r="4" fill="${getComputedStyle(root).getPropertyValue('--red')}"/>`).join('');
+ const d0=new Date(t0),d1=new Date(t1);
+ svg.innerHTML=band+ticks+`<path d="${path}" fill="none" stroke="${ink}" stroke-width="2"/>`+dots+`<text x="${P.l}" y="${H-8}" font-size="12" fill="currentColor" opacity=".6">${d0.getMonth()+1}/${d0.getDate()}</text><text x="${W-P.r}" y="${H-8}" text-anchor="end" font-size="12" fill="currentColor" opacity=".6">${d1.getMonth()+1}/${d1.getDate()}</text>`;
+ const last=pts[pts.length-1].v,first=pts[0].v;$('#chNote').textContent=`共 ${pts.length} 次记录，第一次 ${first}，最近一次 ${last}`+(chK==='spd'?' 字/分。':chK==='fil'?' 次/分。':' 分。')}
+const chRO=new ResizeObserver(()=>{if(!$('#v-log').hidden)drawChart()});chRO.observe($('#chart'));
+const KIND={speed:'语速测试',filler:'口头禅',self:'自测',impromptu:'即兴',interrupt:'抗打岔',metro:'节拍朗读',twister:'绕口令检测',rehearse:'汇报演练',review:'录音回听',coach:'AI追问'};
+function logDesc(l){return l.kind==='speed'?`${l.mode||''} ${l.spd} 字/分${l.fil!=null?' · 口头禅 '+l.fil+'/分':''}`:l.kind==='filler'?`${l.tot} 次 · ${l.fil}/分`:l.kind==='self'?`总分 ${l.score}${l.spd?' · '+l.spd+'字/分':''}${l.fil!=null?' · '+l.fil+'次/分':''}${l.note?' · '+l.note:''}`:l.kind==='impromptu'?`${l.fw} · ${l.topic}`:l.kind==='interrupt'?`${l.n} 次，平均 ${l.avg} 秒回到主线`:l.kind==='metro'?`${l.bpm} 拍 · 实际 ${l.spd} 字/分`:l.kind==='twister'?`${l.g} · 准确率 ${l.acc}%`:l.kind==='rehearse'?`用时 ${mmss(l.sec)}`:l.kind==='review'?`${l.name||''} · 问题 ${l.bad} 处（${l.per}/分）${l.note?' · 明天改：'+l.note:''}`:l.kind==='coach'?'完成3轮追问':''}
+function weekOf(d){const s=st.start||today();return Math.ceil((Math.floor((pYmd(d)-pYmd(s))/864e5)+1)/7)}
+function renderLog(){renderDims();drawChart();
+ const rows=[];for(let w=1;w<=8;w++){const L=logs.filter(l=>weekOf(l.date)===w);const days=Object.keys(st.days).filter(d=>weekOf(d)===w&&Object.values(st.days[d].done||{}).some(Boolean)).length;const avg=k=>{const v=L.filter(l=>okLog(l,k)).map(l=>+l[k]);return v.length?(v.reduce((a,b)=>a+b,0)/v.length).toFixed(k==='fil'?1:0):''};rows.push(`<tr${w===curWeek()?' style="font-weight:700"':''}><td>第${w}周</td><td>${days||''}</td><td>${avg('spd')}</td><td>${avg('fil')}</td><td>${avg('score')}</td></tr>`)}
+ $('#wkT').innerHTML=rows.join('');
+ const R=logs.slice(-40).reverse();$('#lgList').innerHTML=R.length?R.map(l=>`<div class="row" style="justify-content:space-between;border-bottom:1px solid var(--line);padding:6px 0;flex-wrap:nowrap"><span><span class="mut">${esc(l.date.slice(5))}</span> <b>${KIND[l.kind]||esc(l.kind)}</b> ${esc(logDesc(l))}</span><button class="btn" data-lg="${esc(l.id)}" style="min-height:36px;padding:2px 10px;flex:none">删除</button></div>`).join(''):'<p class="mut">还没有记录。</p>'}
+$('#lgList').onclick=e=>{const id=e.target.dataset.lg;if(id)delLog(id)};
+$('#lgCopy').onclick=e=>copy(JSON.stringify({start:st.start,days:st.days,logs},null,1),e.target);
+
+/* ---------- 应急 ---------- */
+$('#emT').innerHTML=EM.map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td></tr>`).join('');
+$('#traps').innerHTML=TRAPS.map(t=>`<li style="margin-bottom:6px">${t}</li>`).join('');
+
+/* ---------- 通用 ---------- */
+function copy(text,btn){const old=btn.textContent;navigator.clipboard.writeText(text).then(()=>{btn.textContent='已复制'},()=>{btn.textContent='复制失败'}).finally(()=>setTimeout(()=>{btn.textContent=old},1500))}
+const VIEWS=['today','review','breath','mouth','twister','metro','speed','filler','impromptu','interrupt','outline','rehearse','log','emergency'];
+function route(){let h=location.hash.slice(1);if(!VIEWS.includes(h))h='today';stopAll();$$('.view').forEach(v=>{v.hidden=v.id!=='v-'+h});$$('#nav a').forEach(a=>{const on=a.getAttribute('href')==='#'+h;a.classList.toggle('on',on);if(on)a.scrollIntoView({inline:'nearest',block:'nearest'})});
+ if(h==='today')renderToday();if(h==='breath')renderBreath();if(h==='twister')$('#twCount').textContent=twCount();if(h==='log')renderLog();if(h==='metro')renderMetroSug();window.scrollTo(0,0)}
+function renderAll(){route();renderOl();renderRh();renderQa()}
+window.addEventListener('hashchange',route);
+twSet(0);mtSet();spShow();flReset();$('#flTopic').textContent=pick(TOPICS);$('#imTopic').textContent=pick(TOPICS);imSteps(-1);olFill();renderMetroSug();
+$('#mtBpm').value=$('#mtSug').textContent;$('#mtBpmV').textContent=$('#mtBpm').value;
+renderAll();
+}
+</script>
+</body>
+</html>
